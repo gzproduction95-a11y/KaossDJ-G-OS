@@ -1,0 +1,48 @@
+Hardware trace: SSI2 sent token 1, SPORT0 saw 0x01000000 over one four-frame bank.
+LOAD 0xe78000 3348
+LOAD 0xe79100 2640
+LOAD 0xe7a000 476
+LOAD 0xe7aa00 FILL 384
+LOAD 0xe7b000 FILL 10112
+SECTORS 31 27
+PAIR b655faf9a2a353c039a0d94f0231e17c3715f85b08be09b5085b8fa34ddc773b f964698aad7a014b5a16a449fef7ff8763dd8d974009eb6b0b4c5fd01b113648
+panel+pages 1566
+cold end 0x20005d10 resident end 0x20005b84
+target ('32e2a273db4b60208cbcc4441fd3fb69a6d7c70970b943689170f454f53894d0', '020a5834d0df1d59feb387a7c0b687f3e935204691f17f8ec65331ba49bd98a5', 'e00253cf46b8759a8d1c805d9b1af6f128c7b93657b03991708ecaae57139591')
+panel 4 outputs, ARM captured 16 slots 34220e014b2a3f302a11340e222a3f30
+panel 6 outputs, ARM captured 16 slots 34220e014b2a3f302a11340e222a3f30
+2.0.1 slot 0 fx 52 -> WAIT owner=2 fx=52 mask=0xf pc=0xadd58e pending at poll 32
+2.0.1 slot 1 fx 34 -> WAIT owner=2 fx=34 mask=0xf pc=0xadd58e pending at poll 32
+2.0.1 slot 2 fx 14 -> WAIT owner=2 fx=14 mask=0xf pc=0xadd58e pending at poll 32
+2.0.1 slot 3 fx 1 -> WAIT owner=2 fx=1 mask=0xf pc=0xadd58e pending at poll 32
+2.0.1 slot 4 fx 75 -> WAIT owner=3 fx=75 mask=0xf pc=0xadd58e pending at poll 32
+2.0.1 slot 5 fx 42 -> WAIT owner=3 fx=42 mask=0xf pc=0xadd58e pending at poll 32
+2.0.1 slot 6 fx 63 -> WAIT owner=3 fx=63 mask=0xf pc=0xadd58e pending at poll 32
+2.0.1 slot 7 fx 48 -> WAIT owner=3 fx=48 mask=0xf pc=0xadd58e pending at poll 32
+2.0.1 slot 8 fx 42 -> WAIT owner=4 fx=42 mask=0xf pc=0xadd58e pending at poll 32
+2.0.1 slot 9 fx 17 -> WAIT owner=5 fx=17 mask=0xf pc=0xadd58e pending at poll 32
+2.0.1 slot 10 fx 52 -> WAIT owner=6 fx=52 mask=0xf pc=0xadd58e pending at poll 32
+2.0.1 slot 11 fx 14 -> WAIT owner=7 fx=14 mask=0xf pc=0xadd58e pending at poll 32
+2.0.1 slot 12 fx 34 -> WAIT owner=8 fx=34 mask=0xf pc=0xadd58e pending at poll 32
+2.0.1 slot 13 fx 42 -> WAIT owner=9 fx=42 mask=0xf pc=0xadd58e pending at poll 32
+2.0.1 slot 14 fx 63 -> WAIT owner=1 fx=63 mask=0xf pc=0xadd58e pending at poll 32
+2.0.1 slot 15 fx 48 -> WAIT owner=1 fx=48 mask=0xf pc=0xadd58e pending at poll 32
+PASS 2.0.1 all 16 stalled
+2.0.3 slot 0 fx 52 -> 3
+2.0.3 slot 1 fx 34 -> 3
+2.0.3 slot 2 fx 14 -> 3
+2.0.3 slot 3 fx 1 -> 0
+2.0.3 slot 4 fx 75 -> 3
+2.0.3 slot 5 fx 42 -> 3
+2.0.3 slot 6 fx 63 -> 3
+2.0.3 slot 7 fx 48 -> 3
+2.0.3 slot 8 fx 42 -> 3
+2.0.3 slot 9 fx 17 -> 3
+2.0.3 slot 10 fx 52 -> 3
+2.0.3 slot 11 fx 14 -> 3
+2.0.3 slot 12 fx 34 -> 3
+2.0.3 slot 13 fx 42 -> 3
+2.0.3 slot 14 fx 63 -> 3
+2.0.3 slot 15 fx 48 -> 3
+PASS 2.0.3 all 16 returned, released, cleared loading and ramp
+PASS four and six output physical slot messages equal, before vs after all 16

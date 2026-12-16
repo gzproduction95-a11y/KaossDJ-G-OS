@@ -1,0 +1,119 @@
+Hardware trace: SSI2 sent token 1, SPORT0 saw 0x01000000 over one four-frame bank.
+LOAD 0xe78000 3348
+LOAD 0xe79100 2640
+LOAD 0xe7a000 476
+LOAD 0xe7aa00 FILL 384
+LOAD 0xe7b000 FILL 10112
+SECTORS 31 27
+PAIR b655faf9a2a353c039a0d94f0231e17c3715f85b08be09b5085b8fa34ddc773b f964698aad7a014b5a16a449fef7ff8763dd8d974009eb6b0b4c5fd01b113648
+panel+pages 1566
+cold end 0x20005d10 resident end 0x20005b84
+Factory NOR fault injection uses changed sector 0xe000 slot 1
+T5.4 ('32e2a273db4b60208cbcc4441fd3fb69a6d7c70970b943689170f454f53894d0', '020a5834d0df1d59feb387a7c0b687f3e935204691f17f8ec65331ba49bd98a5', 'e00253cf46b8759a8d1c805d9b1af6f128c7b93657b03991708ecaae57139591')
+PASS inherited ELF carries 4 extension regions and 15 DSP edits
+running midi
+PASS MIDI producer 130 ordinary transfers, mode 0 reference True
+PASS MIDI producer 130 ordinary transfers, mode 0 reference False
+PASS MIDI producer 130 ordinary transfers, mode 1 reference True controller pumped
+PASS MIDI producer 130 ordinary transfers, mode 1 reference False controller pumped
+verified midi
+running mcu
+T5 CANDIDATE 32e2a273db4b60208cbcc4441fd3fb69a6d7c70970b943689170f454f53894d0 020a5834d0df1d59feb387a7c0b687f3e935204691f17f8ec65331ba49bd98a5 e00253cf46b8759a8d1c805d9b1af6f128c7b93657b03991708ecaae57139591
+TEST 32e2a273db4b60208cbcc4441fd3fb69a6d7c70970b943689170f454f53894d0 020a5834d0df1d59feb387a7c0b687f3e935204691f17f8ec65331ba49bd98a5
+initial panel [b'\xb7\x18\x00', b'\xb8\x18\x00', b'\xb7\x19\x00', b'\xb8\x19\x00', b'\xb7\x1a\x00', b'\xb8\x1a\x00', b'\xb7\x1b\x00', b'\xb8\x1b\x00', b'\xb7\x1c\x00', b'\xb8\x1c\x00', b'\xb7\x1d\x00', b'\xb8\x1d\x00', b'\xb6\x17\x00', b'\xb6\x16\x00', b'\xb6\x15\x00', b'\xb6\x14\x00', b'\xb6Z\x01']
+Boot FX [2130722048, 2130734080] [b'\xc6\x00', b'\xb6nd', b'\xb6\x12.2p', b'\xb7W\x7f', b'\xb8W\x7f'] 018000 000080
+PASS missing-stage and Controller event passthrough
+PASS stock FX button and LED buffers, independent toggles, single Mode/A/B, four chords
+PASS analog/USB mask 0 4 independent channel sequence, B gain 1/2, capture bytes 13824
+PASS analog/USB mask 1 4 independent channel sequence, B gain 1/2, capture bytes 13824
+PASS analog/USB mask 2 4 independent channel sequence, B gain 1/2, capture bytes 13824
+PASS analog/USB mask 3 4 independent channel sequence, B gain 1/2, capture bytes 13824
+48 USB IN slots, digital=False, duplex=True, playback_first=False, stalled=False, final read/write/fill=(0, 0, 0)
+48 USB IN slots, digital=False, duplex=True, playback_first=True, stalled=False, final read/write/fill=(0, 0, 0)
+48 USB IN slots, digital=False, duplex=False, playback_first=False, stalled=False, final read/write/fill=(0, 0, 0)
+PASS R10.3 MIDI sync and phase
+Power-only boot: USB wait expired, no recording session started, and local A/B matched stock.
+PASS Controller profile and packets
+PASS suite mcu
+PASS T5 suite mcu
+verified mcu
+running beat
+T5 CANDIDATE 32e2a273db4b60208cbcc4441fd3fb69a6d7c70970b943689170f454f53894d0 020a5834d0df1d59feb387a7c0b687f3e935204691f17f8ec65331ba49bd98a5 e00253cf46b8759a8d1c805d9b1af6f128c7b93657b03991708ecaae57139591
+32e2a273db4b60208cbcc4441fd3fb69a6d7c70970b943689170f454f53894d0 020a5834d0df1d59feb387a7c0b687f3e935204691f17f8ec65331ba49bd98a5
+PASS four previews, In wait, OFF ignores, Aut fallback, Tap + A/B mute suppression, 4-tap smoothing 0x20005f40
+MIDI enabled 0000010100004000
+FIFO count 3200 0bb7577f0bb8577f00000000
+PASS USB clock 0x20005f40 Out Looper, no transport, one second of busy endpoint
+PASS taps 100 BPM, scale up/down once, bounds, long hold and external lock. Lowest SP 0x20005f40
+PASS 21 quantized, 99 immediate, each with XY and release. Lowest SP 0x20005f40
+PASS release, Hold, stop, start, SPP, program change, timeout, missing clock
+PASS suite beat
+PASS T5 suite beat
+verified beat
+running stress
+T5 CANDIDATE 32e2a273db4b60208cbcc4441fd3fb69a6d7c70970b943689170f454f53894d0 020a5834d0df1d59feb387a7c0b687f3e935204691f17f8ec65331ba49bd98a5 e00253cf46b8759a8d1c805d9b1af6f128c7b93657b03991708ecaae57139591
+32e2a273db4b60208cbcc4441fd3fb69a6d7c70970b943689170f454f53894d0 020a5834d0df1d59feb387a7c0b687f3e935204691f17f8ec65331ba49bd98a5
+PASS IRQ trampoline 26 control register writes match IPL routines
+PASS analog/USB mask 3 4 independent channel sequence, B gain 1/2, capture bytes 13824
+PASS interleaved audio and MIDI 576 3 0x20005f40
+PASS rollover 40.0 BPM pulses 16 at 1 ms polling
+PASS rollover 87.35 BPM pulses 35 at 1 ms polling
+PASS rollover 120.0 BPM pulses 48 at 1 ms polling
+PASS rollover 174.0 BPM pulses 70 at 1 ms polling
+PASS rollover 300.0 BPM pulses 120 at 1 ms polling
+PASS suite stress
+PASS T5 suite stress
+verified stress
+running six
+T5 CANDIDATE 32e2a273db4b60208cbcc4441fd3fb69a6d7c70970b943689170f454f53894d0 020a5834d0df1d59feb387a7c0b687f3e935204691f17f8ec65331ba49bd98a5 e00253cf46b8759a8d1c805d9b1af6f128c7b93657b03991708ecaae57139591
+PASS USB and SSI and isolation mask 3
+PASS USB and SSI and isolation mask 2
+PASS USB and SSI and isolation mask 1
+PASS USB and SSI and isolation mask 0
+PASS suite six
+PASS T5 suite six
+verified six
+running chain
+T5 CANDIDATE 32e2a273db4b60208cbcc4441fd3fb69a6d7c70970b943689170f454f53894d0 020a5834d0df1d59feb387a7c0b687f3e935204691f17f8ec65331ba49bd98a5 e00253cf46b8759a8d1c805d9b1af6f128c7b93657b03991708ecaae57139591
+32e2a273db4b60208cbcc4441fd3fb69a6d7c70970b943689170f454f53894d0 020a5834d0df1d59feb387a7c0b687f3e935204691f17f8ec65331ba49bd98a5
+Hardware trace: SSI2 sent token 1, SPORT0 saw 0x01000000 over one four-frame bank.
+PASS actual linked MCU -> two TX banks -> modeled board -> DSP, each of USB 1/2/3/4 affects pre-master
+PASS both RCA substituted, Tremolo contributes, Master=0 silences post and preserves digital return
+PASS suite chain
+PASS T5 suite chain
+verified chain
+running replay
+T5 CANDIDATE 32e2a273db4b60208cbcc4441fd3fb69a6d7c70970b943689170f454f53894d0 020a5834d0df1d59feb387a7c0b687f3e935204691f17f8ec65331ba49bd98a5 e00253cf46b8759a8d1c805d9b1af6f128c7b93657b03991708ecaae57139591
+32e2a273db4b60208cbcc4441fd3fb69a6d7c70970b943689170f454f53894d0 020a5834d0df1d59feb387a7c0b687f3e935204691f17f8ec65331ba49bd98a5
+All 64 startup key/mode combinations retained factory decisions except exact Standalone A+B.
+Stock and candidate pass the IPL key check, write the two handoff words and request reset.
+With page 0xd400 erased, the app faults at 0xd73c before checking the keys, despite an intact IPL entry page.
+All three other mode-switch callers returned the original mode.
+Combined ARM SSI and USB, native DSP replies and Master match, A gain 6001 A active False A joined later False Master 127 tremolo True
+Combined ARM SSI and USB, native DSP replies and Master match, A gain 0 A active False A joined later False Master 127 tremolo True
+Combined ARM SSI and USB, native DSP replies and Master match, A gain 6001 A active True A joined later False Master 127 tremolo True
+Combined ARM SSI and USB, native DSP replies and Master match, A gain 6001 A active True A joined later False Master 0 tremolo True
+Combined ARM SSI and USB, native DSP replies and Master match, A gain 6001 A active True A joined later False Master 127 tremolo True
+Combined ARM SSI and USB, native DSP replies and Master match, A gain 6001 A active True A joined later False Master 127 tremolo False
+Combined ARM SSI and USB, native DSP replies and Master match, A gain 6001 A active False A joined later True Master 127 tremolo True
+PASS silent A, B only, zero gain, both, A only, FX bypass, master zero and A joining late
+PASS suite replay
+PASS T5 suite replay
+verified replay
+running extra
+T5 CANDIDATE 32e2a273db4b60208cbcc4441fd3fb69a6d7c70970b943689170f454f53894d0 020a5834d0df1d59feb387a7c0b687f3e935204691f17f8ec65331ba49bd98a5 e00253cf46b8759a8d1c805d9b1af6f128c7b93657b03991708ecaae57139591
+32e2a273db4b60208cbcc4441fd3fb69a6d7c70970b943689170f454f53894d0 020a5834d0df1d59feb387a7c0b687f3e935204691f17f8ec65331ba49bd98a5
+48 USB IN slots, digital=False, duplex=True, playback_first=True, stalled=False, final read/write/fill=(0, 0, 0)
+48 USB IN slots, digital=False, duplex=True, playback_first=False, stalled=False, final read/write/fill=(0, 0, 0)
+PASS six-channel, both stream orders, USB IN 288 bytes per slot
+Output-only start b6724db67301b67300b67300b67300b67300b67371b6732eb67300b67341b67443 1 0
+PASS playback alone
+PASS dual bank, A mask 3 FX False
+PASS dual bank, A mask 3 FX True
+PASS dual bank, A mask 2 FX False
+PASS dual bank, A mask 2 FX True
+PASS Cue A/B and USB 5/6 coexist in DSP simulation
+PASS suite extra
+PASS T5 suite extra
+verified extra
+PASS candidate verification complete

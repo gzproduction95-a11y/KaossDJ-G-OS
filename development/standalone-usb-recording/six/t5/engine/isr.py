@@ -2,7 +2,6 @@
 
 from dataclasses import dataclass
 
-from side import asm, call, replace
 from extract_dsp_region import extract_region
 
 DATA = 0xFF800000
@@ -136,6 +135,13 @@ def prune_shadow_source():
     return '\n'.join((*code, 'SSYNC;', 'RTS;', ''))
 
 
+def asm(source):
+    # The historical simulator harness also loads private test fixtures.
+    # Import it only for tests that use its assembler.
+    from side import asm as assemble
+    return assemble(source)
+
+
 def layout(base=BASE, *, mode=MODE, primary_graph=MIX, shadow_graph=MIX, legacy_graph=MIX):
     dispatch = asm(dispatch_source(mode, primary_graph, shadow_graph, legacy_graph))
     prune = base + (len(dispatch) + 3) // 4 * 4
@@ -151,6 +157,7 @@ def route_patch(dispatch):
 
 def patch_routes(raw, dispatch, *, factory, previous=MIX):
     """Install a dispatcher in the four native Standalone FX route call sites."""
+    from side import replace
     native = route_patch(MIX)
     replacement = route_patch(dispatch)
     assert len(native) == len(replacement) == 8
@@ -161,7 +168,7 @@ def patch_routes(raw, dispatch, *, factory, previous=MIX):
 
 def revert_t4_fx(raw, factory, *, old_entries):
     """Remove the verified T4 latch hooks before patching the T5 dispatch."""
-    from side import direct_jump
+    from side import call, direct_jump, replace
 
     expected = {
         0xADEE8C: direct_jump(0xADEE8C, old_entries[10]).ljust(8, b'\0'),

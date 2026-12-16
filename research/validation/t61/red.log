@@ -1,0 +1,37 @@
+Hardware trace: SSI2 sent token 1, SPORT0 saw 0x01000000 over one four-frame bank.
+LOAD 0xe78000 3348
+LOAD 0xe79100 2640
+LOAD 0xe7a000 476
+LOAD 0xe7aa00 FILL 384
+LOAD 0xe7b000 FILL 10112
+SECTORS 31 27
+PAIR b655faf9a2a353c039a0d94f0231e17c3715f85b08be09b5085b8fa34ddc773b f964698aad7a014b5a16a449fef7ff8763dd8d974009eb6b0b4c5fd01b113648
+panel+pages 1566
+cold end 0x20005d10 resident end 0x20005b84
+target ('24a2191cf804e90245600b0054843ae4b25844279715f342068525675cf611cc', '2310feea699ad0d9ff63dd4b83d212288fd0802a00de3b9b829b74531c81f47b', 'e00253cf46b8759a8d1c805d9b1af6f128c7b93657b03991708ecaae57139591')
+event / cached XY, pad bits, tail / stock XY, gate, hold / pressure, event, data, effective
+tail ((0, 0), 0, 1, (0, 0), 0, 0, 0, 79, '00000000', '00000000')
+x ((15, 0), 0, 1, (0, 0), 0, 0, 0, 79, '00000000', '00000000')
+y ((15, 30), 0, 1, (0, 0), 0, 0, 0, 79, '00000000', '00000000')
+down ((15, 30), 5, 0, (0, 0), 0, 0, 65535, 79, '00000000', '0000ff7f')
+moveX ((16, 30), 5, 0, (16, 0), 0, 0, 0, 1, '10000000', '00000000')
+moveY ((16, 31), 5, 0, (16, 31), 0, 0, 0, 1, '101f0000', '00000000')
+up ((16, 31), 0, 0, (16, 31), 0, 0, 0, 1, '101f0000', '00000000')
+x ((15, 31), 0, 0, (15, 31), 0, 0, 0, 1, '0f1f0000', '00000000')
+y ((15, 30), 0, 0, (15, 30), 0, 0, 0, 1, '0f1e0000', '00000000')
+down ((15, 30), 5, 0, (15, 30), 127, 0, 65535, 1, '0f1e7f00', '0000ff7f')
+moveX ((16, 30), 5, 0, (16, 30), 127, 0, 65535, 1, '101e7f00', '0000ff7f')
+moveY ((16, 31), 5, 0, (16, 31), 127, 0, 65535, 1, '101f7f00', '0000ff7f')
+up ((16, 31), 0, 0, (16, 31), 0, 0, 0, 1, '101f0000', '00000000')
+Traceback (most recent call last):
+  File "t61/run.py", line 11, in <module>
+    runpy.run_path(str(src),run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "t61/first.py", line 54, in <module>
+    check(rows)
+  File "t61/first.py", line 46, in check
+    assert rows[i][46:48]==b'\xff\xff',('physical pad held but released inside DSP on event',i,state(rows[i]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('physical pad held but released inside DSP on event', 4, ((16, 30), 5, 0, (16, 0), 0, 0, 0, 1, '10000000', '00000000'))

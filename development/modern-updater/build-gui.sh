@@ -4,7 +4,8 @@ cd "$(dirname "$0")"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-name='kantrol.app'
+product=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleName' source/GUI-Info.plist)
+name="$product.app"
 destination=${1:-.}
 mkdir -p "$destination"
 destination=$(cd "$destination" && pwd)
@@ -15,8 +16,9 @@ cp source/GUI-Info.plist "$app/Contents/Info.plist"
 resources="$app/Contents/Resources"
 mkdir -p "$resources" "$tmp/Studio.iconset"
 mkdir -p "$resources/en.lproj" "$resources/zh-Hans.lproj"
-printf '%s\n' 'CFBundleDisplayName = "kantrol";' 'CFBundleName = "kantrol";' > "$resources/en.lproj/InfoPlist.strings"
-printf '%s\n' 'CFBundleDisplayName = "kantrol";' 'CFBundleName = "kantrol";' > "$resources/zh-Hans.lproj/InfoPlist.strings"
+for language in en zh-Hans; do
+    printf 'CFBundleDisplayName = "%s";\nCFBundleName = "%s";\n' "$product" "$product" > "$resources/$language.lproj/InfoPlist.strings"
+done
 python3 source/PackMonitor.py "$resources"
 /usr/bin/python3 -IB "$resources/Monitor.pyz" selftest
 xcrun swiftc -module-cache-path "$tmp/cache" source/StudioIcon.swift -o "$tmp/draw"
@@ -27,7 +29,7 @@ for arch in arm64 x86_64; do
         source/UpdateProtocol.swift source/MacMIDI.swift source/FlashPlan.swift source/DSPInstall.swift source/FirmwareFiles.swift source/UpdaterGUI.swift source/StudioModel.swift source/Console.swift source/Localization.swift \
         -o "$tmp/updater-$arch"
 done
-xcrun lipo -create "$tmp/updater-arm64" "$tmp/updater-x86_64" -output "$app/Contents/MacOS/KaossDJUpdater"
+xcrun lipo -create "$tmp/updater-arm64" "$tmp/updater-x86_64" -output "$app/Contents/MacOS/$product"
 codesign --force --sign - "$app"
 codesign --verify --strict "$app"
 

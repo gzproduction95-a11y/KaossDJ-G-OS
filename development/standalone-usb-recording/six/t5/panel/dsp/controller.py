@@ -5,7 +5,6 @@ from struct import unpack
 from dataclasses import dataclass
 
 from extract_dsp_region import extract_region
-from side import asm, direct_jump, replace
 
 HERE = Path(__file__).resolve().parent
 BASE = 0xcd6000
@@ -42,27 +41,32 @@ class Controller:
 
 def assemble(primary_loader, *, base=BASE, state=STATE, mode=MODE,
              shadow_load=SHADOW_LOAD, shadow_xy=SHADOW_XY, shadow_stop=SHADOW_STOP,
-             primary_prime=PRIMARY_PRIME):
+             primary_prime=PRIMARY_PRIME, source=None, assembler=None):
+    if assembler is None:
+        from side import asm as assembler
     args = dict(STATE=state, MAILBOX=state + 0x40, MODE=mode, PRIMARY_LOADER=primary_loader,
                 SHADOW_LOAD=shadow_load, SHADOW_XY=shadow_xy, SHADOW_STOP=shadow_stop,
                 PRIMARY_PRIME=primary_prime)
-    source = (HERE / 'controller.S').read_text()
+    if source is None:
+        source = (HERE / 'controller.S').read_text()
     offsets = dict(re.findall(r'^\.equ (\w+), (\d+)$', source, flags=re.M))
     # The Blackfin assembler accepts only literal byte-store offsets.
     source = re.sub(r'(\bP[0-5]\+)([A-Z_]+)(?=\])',
                     lambda match: match[1] + offsets[match[2]], source)
     source = re.sub(r'\b(' + '|'.join(args) + r')\b',
                     lambda match: f'{args[match[0]]:#x}', source)
-    code = asm(source)
+    code = assembler(source)
     assert base + len(code) <= LIMIT and len(code) % 4 == 0
     return Controller(code, base)
 
 
 def _jump(target):
+    from side import asm
     return asm(f'.text\nP1.L={target & 0xffff}; P1.H={target >> 16}; JUMP(P1); NOP;\n')
 
 
 def patch(raw):
+    from side import direct_jump, replace
     previous = extract_region(raw, 2, PRIMARY_LOAD, 4)
     op, low = unpack('<2H', previous)
     assert op & 0xff00 == 0xe200, previous.hex()

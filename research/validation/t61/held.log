@@ -1,0 +1,34 @@
+Hardware trace: SSI2 sent token 1, SPORT0 saw 0x01000000 over one four-frame bank.
+LOAD 0xe78000 3348
+LOAD 0xe79100 2640
+LOAD 0xe7a000 476
+LOAD 0xe7aa00 FILL 384
+LOAD 0xe7b000 FILL 10112
+SECTORS 31 27
+PAIR b655faf9a2a353c039a0d94f0231e17c3715f85b08be09b5085b8fa34ddc773b f964698aad7a014b5a16a449fef7ff8763dd8d974009eb6b0b4c5fd01b113648
+panel+pages 1566
+cold end 0x20005d10 resident end 0x20005b84
+held ('32e2a273db4b60208cbcc4441fd3fb69a6d7c70970b943689170f454f53894d0', '020a5834d0df1d59feb387a7c0b687f3e935204691f17f8ec65331ba49bd98a5', 'e00253cf46b8759a8d1c805d9b1af6f128c7b93657b03991708ecaae57139591')
+held 4 8998 tempo 9000 display 0100000000000000 wire b612233214 accepted 01
+held 4 13997 tempo 14000 display 0100000000000000 wire b612363258 accepted 02
+held 4 12350 tempo 12350 display 0100000000000000 wire b61230321f accepted 02
+held 4 9999 tempo 10000 display 0100000000000000 wire b612273208 accepted 01
+held 4 0 tempo 12000 display 0100000088130000 wire  accepted 01
+held 4 10701 tempo 12000 display 0100000088130000 wire  accepted 01
+held 4 9200 tempo 12000 display 0100000088130000 wire  accepted 02
+PASS both release orders, both decks, no stale apply, no MIDI overwrite, restored at release 4
+held 6 8998 tempo 9000 display 0100000000000000 wire b612233214 accepted 01
+held 6 13997 tempo 14000 display 0100000000000000 wire b612363258 accepted 02
+held 6 12350 tempo 12350 display 0100000000000000 wire b61230321f accepted 02
+held 6 9999 tempo 10000 display 0100000000000000 wire b612273208 accepted 01
+held 6 0 tempo 12000 display 0100000088130000 wire  accepted 01
+held 6 10701 tempo 12000 display 0100000088130000 wire  accepted 01
+held 6 9200 tempo 12000 display 0100000088130000 wire  accepted 02
+PASS both release orders, both decks, no stale apply, no MIDI overwrite, restored at release 6
+PASS 26001 tempos, rounding, native UART, screen and beat period
+PASS 12 pulse trains through 5 beats; no expiry until release
+PASS manual BPM and native timeout
+PASS no manual timeout flash while waiting for automatic reading
+PASS 4 outs: native timer while held, threshold wrap, exactly three flashes, both release orders, invalid and early holds
+PASS 6 outs: native timer while held, threshold wrap, exactly three flashes, both release orders, invalid and early holds
+PASS T5.1 ordinary preset/Controller parity

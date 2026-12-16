@@ -1,0 +1,185 @@
+Hardware trace: SSI2 sent token 1, SPORT0 saw 0x01000000 over one four-frame bank.
+LOAD 0xe78000 3348
+LOAD 0xe79100 2640
+LOAD 0xe7a000 476
+LOAD 0xe7aa00 FILL 384
+LOAD 0xe7b000 FILL 10112
+SECTORS 31 27
+PAIR b655faf9a2a353c039a0d94f0231e17c3715f85b08be09b5085b8fa34ddc773b f964698aad7a014b5a16a449fef7ff8763dd8d974009eb6b0b4c5fd01b113648
+panel+pages 1566
+cold end 0x20005d10 resident end 0x20005b84
+target ('32e2a273db4b60208cbcc4441fd3fb69a6d7c70970b943689170f454f53894d0', '020a5834d0df1d59feb387a7c0b687f3e935204691f17f8ec65331ba49bd98a5', 'e00253cf46b8759a8d1c805d9b1af6f128c7b93657b03991708ecaae57139591')
+PASS borrowed XY isolation, Hold changes in tail, pad held across wheel release, physical up
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 1 from 1 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 2 from 2 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 3 from 3 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 4 from 4 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 5 from 5 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 6 from 6 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 7 from 7 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 8 from 8 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 9 from 0 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 10 from 1 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 11 from 2 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 12 from 3 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 13 from 4 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 14 from 5 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 15 from 6 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 16 from 7 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 17 from 8 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 18 from 0 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 19 from 1 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 20 from 2 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 21 from 3 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 22 from 4 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 23 from 5 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 24 from 6 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 25 from 7 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 26 from 8 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 27 from 0 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 28 from 1 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 29 from 2 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 30 from 3 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 31 from 4 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 32 from 5 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 33 from 6 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 34 from 7 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 35 from 8 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 36 from 0 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 37 from 1 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 38 from 2 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 39 from 3 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 40 from 4 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 41 from 5 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 42 from 6 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 43 from 7 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 44 from 8 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 45 from 0 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 46 from 1 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 47 from 2 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 48 from 3 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 49 from 4 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 50 from 5 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 51 from 6 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 52 from 7 58
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 53 from 8 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 54 from 0 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 55 from 1 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 56 from 2 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 57 from 3 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 58 from 4 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 59 from 5 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 60 from 6 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 61 from 7 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 62 from 8 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 63 from 0 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 64 from 1 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 65 from 2 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 66 from 3 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 67 from 4 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 68 from 5 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 69 from 6 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 70 from 7 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 71 from 8 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 72 from 0 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 73 from 1 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 74 from 2 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 75 from 3 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 76 from 4 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 77 from 5 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 78 from 6 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 79 from 7 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 80 from 8 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 81 from 0 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 82 from 1 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 83 from 2 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 84 from 3 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 85 from 4 52
+PASS both contacts stay engaged through X/Y motion
+PASS central preset 86 from 5 52
+PASS all 86 first pad gestures, one-axis motion, hold and repeat

@@ -1,0 +1,7 @@
+PASS 28 required checks
+PASS both localizations, menu and app identity kaossdj-kantrol
+VSB、DSP 镜像、原厂参考数据与本机 USB 支持检查通过。
+PASS rejected missing DSP
+PASS rejected KaossDJ-G_DS203.bin
+PASS MCU/DSP signature, installer digest, drop, and automatic pairing KaossDJ-G_OS204.vsb KaossDJ-G_DS204.bin
+PASS ZIP KaossDJ-G-2.0.4-macOS.zip 1704343 sha256 eb49923e7217108d32243b6246b046d7801f025da8e2f7451a4507d6966948d4

@@ -1,0 +1,60 @@
+Hardware trace: SSI2 sent token 1, SPORT0 saw 0x01000000 over one four-frame bank.
+LOAD 0xe78000 3348
+LOAD 0xe79100 2640
+LOAD 0xe7a000 476
+LOAD 0xe7aa00 FILL 384
+LOAD 0xe7b000 FILL 10112
+SECTORS 31 27
+PAIR b655faf9a2a353c039a0d94f0231e17c3715f85b08be09b5085b8fa34ddc773b f964698aad7a014b5a16a449fef7ff8763dd8d974009eb6b0b4c5fd01b113648
+panel+pages 1566
+cold end 0x20005d10 resident end 0x20005b84
+('32e2a273db4b60208cbcc4441fd3fb69a6d7c70970b943689170f454f53894d0', '020a5834d0df1d59feb387a7c0b687f3e935204691f17f8ec65331ba49bd98a5', 'e00253cf46b8759a8d1c805d9b1af6f128c7b93657b03991708ecaae57139591')
+Shift 0 7 ('b66e41b65c00', 0, 0)
+Shift 0 24 ('', 3, 0)
+Shift 0 23 ('', 0, 0)
+Shift 0 22 ('', 0, 0)
+Shift 0 62 ('b65a00', 0, 0)
+Shift 0 109 ('b65a00', 0, 0)
+Shift 22 7 ('b66e41b65c00', 0, 0)
+Shift 22 24 ('', 3, 0)
+Shift 22 23 ('', 0, 0)
+Shift 22 22 ('', 0, 0)
+Shift 22 62 ('b65a00', 0, 0)
+Shift 22 109 ('b65a00', 0, 0)
+Mode 0 7 ('b66e41b65c00', 0, 0)
+Mode 0 24 ('', 3, 0)
+Mode 0 23 ('', 0, 0)
+Mode 0 22 ('', 0, 0)
+Mode 0 62 ('b65a00', 0, 0)
+Mode 0 109 ('b65a00', 0, 0)
+Mode 22 7 ('b66e41b65c00', 0, 0)
+Mode 22 24 ('', 3, 0)
+Mode 22 23 ('', 0, 0)
+Mode 22 22 ('', 0, 0)
+Mode 22 62 ('b65a00', 0, 0)
+Mode 22 109 ('b65a00', 0, 0)
+None 0 7 ('b60c11b60d3eb65c7fb60c53b65c00', 0, 0)
+None 0 24 ('b65f7f', 0, 3)
+None 0 23 ('', 1, 0)
+None 0 22 ('', 0, 0)
+None 0 62 ('b7567f', 0, 0)
+None 0 109 ('b8567f', 0, 0)
+None 22 7 ('b60c11b60d3eb65c7fb60c53b65c00', 0, 0)
+None 22 24 ('b65f7f', 0, 3)
+None 22 23 ('', 1, 0)
+None 22 22 ('', 0, 0)
+None 22 62 ('b7567f', 0, 0)
+None 22 109 ('b8567f', 0, 0)
+Shift 0 7 ('b60c11b60d3eb65c7fb60c53b65c00', 0, 0)
+Shift 0 24 ('b65f7f', 0, 3)
+Shift 0 23 ('', 1, 0)
+Shift 0 22 ('', 0, 0)
+Shift 0 62 ('b7567f', 0, 0)
+Shift 0 109 ('b8567f', 0, 0)
+Shift 22 7 ('b60c11b60d3eb65c7fb60c53b65c00', 0, 0)
+Shift 22 24 ('b65f7f', 0, 3)
+Shift 22 23 ('', 1, 0)
+Shift 22 22 ('', 0, 0)
+Shift 22 62 ('b7567f', 0, 0)
+Shift 22 109 ('b8567f', 0, 0)
+PASS legacy Shift parity for pad, Hold, Tap, value and both headphone buttons; unassigned Shift is inert

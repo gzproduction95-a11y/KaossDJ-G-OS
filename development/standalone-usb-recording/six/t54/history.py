@@ -1,6 +1,6 @@
 """Provide prior audio to the retrospective loopers, even on their first touch."""
 from t5.engine import isr
-from side import asm
+asm=isr.asm
 load=isr.load
 RING=0xfc0000
 HEAD=0xcc902c

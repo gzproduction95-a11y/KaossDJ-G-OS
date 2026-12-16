@@ -7,19 +7,19 @@
     <key>CFBundleLocalizations</key>
     <array><string>en</string><string>zh-Hans</string></array>
     <key>CFBundleDisplayName</key>
-    <string>kantrol</string>
+    <string>kaossdj-kantrol</string>
     <key>CFBundleIconFile</key>
     <string>Studio.icns</string>
     <key>CFBundleName</key>
-    <string>kantrol</string>
+    <string>kaossdj-kantrol</string>
     <key>CFBundleExecutable</key>
-    <string>KaossDJUpdater</string>
+    <string>kaossdj-kantrol</string>
     <key>CFBundleIdentifier</key>
     <string>local.kaossdj.studio</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleVersion</key>
-    <string>14</string>
+    <string>15</string>
     <key>CFBundleShortVersionString</key>
     <string>2.4</string>
     <key>LSMinimumSystemVersion</key>

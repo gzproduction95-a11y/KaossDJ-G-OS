@@ -48,7 +48,7 @@ final class UpdaterGUI: NSObject, ObservableObject, NSApplicationDelegate, NSWin
         UserDefaults.standard.set(en ? "en":"zh",forKey:Language.preference)
         english=en
         configureMenus()
-        window.title="kantrol"
+        window.title="kaossdj-kantrol"
     }
     let live=MonitorModel()
     @Published var section=SectionID.update
@@ -96,7 +96,7 @@ final class UpdaterGUI: NSObject, ObservableObject, NSApplicationDelegate, NSWin
         recover.target = self
         appMenu.addItem(recover)
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: L("退出 kantrol"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: L("退出 kaossdj-kantrol"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         menu.addItem(appItem)
         appItem.submenu = appMenu
         NSApp.mainMenu = menu
@@ -124,7 +124,7 @@ final class UpdaterGUI: NSObject, ObservableObject, NSApplicationDelegate, NSWin
         window=NSWindow(contentRect:NSRect(x:0,y:0,width:976,height:638),
             styleMask:[.titled,.closable,.miniaturizable,.resizable,.fullSizeContentView],
             backing:.buffered,defer:false)
-        window.title = "kantrol"
+        window.title = "kaossdj-kantrol"
         window.titlebarAppearsTransparent=true
         window.titleVisibility = .hidden
         window.isMovableByWindowBackground=true

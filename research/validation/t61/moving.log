@@ -1,0 +1,24 @@
+Hardware trace: SSI2 sent token 1, SPORT0 saw 0x01000000 over one four-frame bank.
+LOAD 0xe78000 3348
+LOAD 0xe79100 2640
+LOAD 0xe7a000 476
+LOAD 0xe7aa00 FILL 384
+LOAD 0xe7b000 FILL 10112
+SECTORS 31 27
+PAIR b655faf9a2a353c039a0d94f0231e17c3715f85b08be09b5085b8fa34ddc773b f964698aad7a014b5a16a449fef7ff8763dd8d974009eb6b0b4c5fd01b113648
+panel+pages 1566
+cold end 0x20005d10 resident end 0x20005b84
+target ('32e2a273db4b60208cbcc4441fd3fb69a6d7c70970b943689170f454f53894d0', '020a5834d0df1d59feb387a7c0b687f3e935204691f17f8ec65331ba49bd98a5', 'e00253cf46b8759a8d1c805d9b1af6f128c7b93657b03991708ecaae57139591')
+13 letgo 2 @ 99 82 loads 1 peak dBFS after 85 ms -74.1 wave 6fb0e56ec33d
+13 new 2 @ 99 82 loads 1 peak dBFS after 85 ms -74.1 wave 6fb0e56ec33d
+PASS last applied coordinates 13 2 99 82
+15 letgo 8 @ 44 88 loads 1 peak dBFS after 85 ms -186.6 wave fa43239bcee7
+15 new 8 @ 44 88 loads 1 peak dBFS after 85 ms -186.6 wave fa43239bcee7
+PASS last applied coordinates 15 8 44 88
+53 letgo 1 @ 70 91 loads 1 peak dBFS after 85 ms -25.3 wave 5099a328704c
+53 new 1 @ 70 91 loads 1 peak dBFS after 85 ms -25.3 wave 5099a328704c
+PASS last applied coordinates 53 1 70 91
+58 letgo 0 @ 106 116 loads 1 peak dBFS after 85 ms -14.5 wave 115e3b1c6365
+58 new 0 @ 106 116 loads 1 peak dBFS after 85 ms -14.5 wave 115e3b1c6365
+PASS last applied coordinates 58 0 106 116
+PASS mixed presets, feedback and moving controllers match the native release

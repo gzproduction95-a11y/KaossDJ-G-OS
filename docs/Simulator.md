@@ -25,6 +25,6 @@ python3.12 -m pip install --target "$workline/work/deps" unicorn==2.1.4 capstone
 "$workline/work/tools/as-new" --version
 ```
 
-T5.8 的离线结果和模拟边界见[测试报告](../research/2.0.1-validation.md)。
+2.0.4 的离线结果和模拟边界见[测试报告](../research/2.0.4-validation.md)。
 
-See the [test report](../research/2.0.1-validation.md) for T5.8 results and simulation limits.
+See the [test report](../research/2.0.4-validation.md) for 2.0.4 results and simulation limits.

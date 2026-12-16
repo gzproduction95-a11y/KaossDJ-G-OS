@@ -1,5 +1,23 @@
 # 版本记录 / Changelog
 
+## 2.0.4
+
+独立模式下，在转盘或快捷键的尾音期间，第一次触碰中央 XY 板即可切换到中央效果。按住并移动时保持生效。[发布说明](docs/releases/v2.0.4.md) · [离线验证](research/2.0.4-validation.md)
+
+In Standalone, the first center XY touch takes over from a fading wheel or shortcut effect and stays active through motion. [Release notes](docs/releases/v2.0.4.md) · [Offline validation](research/2.0.4-validation.md)
+
+### 2.0.3 · 中间版本 / Intermediate build
+
+转盘和快捷键松开后保留原厂延迟和混响的自然尾音。工具更名为 kaossdj-kantrol，支持自动选取同目录文件和拖放。
+
+Delay and reverb tails continue naturally after releasing a wheel or shortcut. The updater is now kaossdj-kantrol, with automatic selection of adjacent files and drag and drop.
+
+### 2.0.2 · 中间版本 / Intermediate build
+
+修复转盘或已分配按键调用效果时，DSP 可能一直等待加载完成的问题。
+
+Fixed a DSP loading stall when selecting an effect with a wheel or assigned button.
+
 ## 2.0.1
 
 独立模式按键亮灯、换效果期间原声连续、kantrol 修改保存提示。详见[中英文发布说明](docs/releases/v2.0.1.md)。

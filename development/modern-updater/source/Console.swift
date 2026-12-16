@@ -113,7 +113,7 @@ struct Console: View {
                 Text("KAOSS").foregroundColor(.white)
                 Text("DJ").foregroundColor(.hot)
             }.font(.system(size:23,weight:.black).italic()).padding(.leading,10).padding(.top,54)
-            Text("kantrol  /  2.4").tracking(1.4).digits(10,.medium).foregroundColor(.faint).padding(.leading,12).padding(.top,5)
+            Text("kaossdj-kantrol / 2.4").tracking(0.3).digits(10,.medium).lineLimit(1).minimumScaleFactor(0.85).foregroundColor(.faint).padding(.leading,12).padding(.top,5)
             ForEach(SectionID.allCases,id:\.self) { id in
                 if id == .monitor || id == .update {
                     Text(id == .monitor ? L("演奏") : L("设备")).weakText().padding(.top,35).padding(.bottom,10).padding(.leading,12)

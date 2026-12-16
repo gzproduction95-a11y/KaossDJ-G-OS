@@ -1,5 +1,5 @@
 {
-  "title": "KaossDJ-G 2.0.1",
+  "title": "KaossDJ-G 2.0.4",
   "pages": [
     {
       "title": "接线、播放与录音",
@@ -38,19 +38,19 @@
         ],
         [
           "Shift、Play、Sync、Cue",
-          "每边四个键初始为空。单按已分配的键，X、Y 都从中心开始。按住键再滑中央板，可调整它的 XY。抬起触板时只要键还按着，就保持最后的参数。 按住键时该键亮，松手灭。"
+          "每边四个键初始为空。单按已分配的键，X、Y 都从中心开始。按住键再滑中央板，可调整它的 XY。抬起触板时只要键还按着，就保持最后的参数。按住键时该键亮，松手灭。"
         ],
         [
-          "谁控制效果",
-          "最后触发的效果接管。松开后回到仍按住的上一个。全松后屏幕显示中央效果号，Hold 和效果尾音按原厂方式处理。先按快捷键再碰中央板时，中央板用于调该键的 XY。"
+          "切换效果与尾音",
+          "最后触发的效果优先。松手会回到仍按住的效果。全松后屏幕恢复中央编号，混响和回声自然消退。此时碰一下中央板就会直接启用中央效果。切换不同效果会截断旧尾音。Hold 可保持中央效果。"
         ],
         [
           "改分配",
-          "机身旋钮选 01–86，按住任意一颗 Loop/Hot Cue，再长按任意一侧的目标盘区或键。约 0.6 秒后屏幕一闪即可松手。也可在 kantrol 的「效果分配」里点槽位、选编号、点应用。按键可选 00 清空。"
+          "机身旋钮选 01–86，按住任意一颗 Loop/Hot Cue，再长按任意一侧的目标盘区或键。约 0.6 秒后屏幕一闪即可松手。也可在 kaossdj-kantrol 的「效果分配」里点槽位、选编号、点应用。按键可选 00 清空。"
         ],
         [
           "关机后保留",
-          "支持保存的机器会自动写入分配。断电前等 kantrol 显示「已保存到机器」。显示「本次开机有效」时，分配只保留到本次关机。"
+          "支持保存的机器会自动写入分配。断电前等 kaossdj-kantrol 显示「已保存到机器」。显示「本次开机有效」时，分配只保留到本次关机。"
         ]
       ],
       "language": "中文"
@@ -76,7 +76,7 @@
           "中央的 66–86 号效果可按拍量化。当外部播放时钟已锁定，或机器在 Out 档自己发钟时，提前触碰中央板，循环在下一拍触发。触发前松手可取消，Hold 可保持。"
         ],
         [
-          "用 kantrol 看机器状态",
+          "用 kaossdj-kantrol 看机器状态",
           "普通开机后点「连接设备」，可看音源、效果、XY、BPM 和 MIDI。点「监视 DSP」看定期音频快照，需先让录音软件选 KAOSS DJ 为输入。深度只读维护时，先退出把 KAOSS DJ 作为声卡的软件，再按 A+B 插线进 USb。"
         ]
       ],
@@ -119,19 +119,19 @@
         ],
         [
           "Shift, Play, Sync and Cue",
-          "All four keys on each deck start empty. Press an assigned key to start its effect with X and Y centered. Hold the key and use the center pad to adjust XY. Lift your finger from the pad while holding the key to retain the last values. Each key lights while held."
+          "Each deck has four empty keys. Press an assigned key to start with X and Y centered. While holding it, use the XY pad to adjust the effect. Lift off the pad to keep the last values. The key lights while held."
         ],
         [
-          "Switch between effects",
-          "The most recent trigger takes over. Release it to return to the one you are still holding. With all controls released, the display shows the center preset. Factory Hold and effect tails still apply. If you press a shortcut before touching the pad, the pad adjusts that shortcut."
+          "Switching effects and tails",
+          "The last trigger wins. Release it to resume a held effect. Release all to see the center preset while echoes and reverb fade. Touch the center pad once to engage it. A different effect cuts the tail. Hold can keep the center effect active."
         ],
         [
           "Change an assignment",
-          "Select 01–86 on the device. Hold either Loop/Hot Cue button, then hold the target zone or key on either side. Release at the first flash after about 0.6 seconds. In kantrol, choose the slot and effect in FX Slots and click Apply. Choose 00 to clear a key."
+          "Select 01–86 on the device. Hold either Loop/Hot Cue button, then hold the target zone or key on either side. Release at the first flash after about 0.6 seconds. In kaossdj-kantrol, choose the slot and effect in FX Slots and click Apply. Choose 00 to clear a key."
         ],
         [
           "Keep assignments after power-off",
-          "Supported devices save changes automatically. Wait for Saved on device in kantrol before disconnecting. When the app shows Until power-off, the changes last until power-off."
+          "Supported units save automatically. In kaossdj-kantrol, wait for Saved on device before unplugging. Until power-off means the changes last for this session only."
         ]
       ],
       "language": "EN"
@@ -157,7 +157,7 @@
           "Center-pad effects 66–86 can start on the next beat when external playback clock is locked or the unit generates clock in Out mode. Release before the beat to cancel. Hold can sustain the trigger."
         ],
         [
-          "Monitor with kantrol",
+          "Monitor with kaossdj-kantrol",
           "After a normal startup, click Connect to view sources, effects, XY, tempo and MIDI. Select KAOSS DJ as the input in your recorder before turning on Monitor DSP for periodic snapshots. For deeper read-only checks, quit apps using the unit as an audio interface and hold A+B while reconnecting until USb appears."
         ]
       ],
