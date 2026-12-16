@@ -12,7 +12,7 @@ import sys
 from provision_mac import ProvisionConnection, verify_unit
 from provision_session import provision_sector, read_status
 from recovery_resident_data import AUTOCAL_SECTORS, DUPLEX_SECTORS, PROBE_SECTORS
-from recovery_session import read_twice, verify_backup
+from recovery_session import BACKUP_SHA, read_twice, verify_backup
 from universal_diagnostic import read_region
 
 
@@ -43,6 +43,20 @@ def sector_options(profile):
     raise ValueError('外部闪存协议不受支持。')
 
 
+def restore_reference(current, sector_bytes, sectors):
+    """Recover the pinned reference using only the service's writable sectors."""
+    if len(current) != 983040 or len(sector_bytes) != 4096 * len(sectors):
+        raise ValueError('原厂参考扇区或设备镜像长度不符。')
+    if sha256(current).hexdigest() == BACKUP_SHA:
+        return current
+    reference = bytearray(current)
+    for i, address in enumerate(sectors):
+        reference[address:address + 4096] = sector_bytes[i * 4096:(i + 1) * 4096]
+    result = bytes(reference)
+    verify_backup(result)
+    return result
+
+
 def install(control, vsb, target, factory, allowed, *, profile, start_write,
             restore=False, reader=partial(read_twice, progress_parts=32),
             wait=lambda: sleep(.02), report=lambda *_: None):
@@ -56,6 +70,12 @@ def install(control, vsb, target, factory, allowed, *, profile, start_write,
         raise ValueError('主控内的固件与所选 VSB 不一致。')
     report(.05, '读取外部闪存 · 第 1/2 遍')
     current = reader(control, partial(read_progress, report, .05, .45, '读取外部闪存'))
+    if not restore and current == target:
+        return 0
+    if callable(factory):
+        factory = factory(current)
+    if restore:
+        target = factory
     if current == target:
         return 0
     before = sha256(current).hexdigest()
@@ -113,11 +133,18 @@ def main():
     try:
         with ZipFile(sys.argv[0]) as archive:
             config = loads(archive.read('release-inputs.json'))
-            factory = archive.read('factory.spi')
-        verify_backup(factory)
+            profile = config['profile']
+            if 'factory-sectors.binpart' in archive.namelist():
+                sectors, _ = sector_options(profile)
+                references = archive.read('factory-sectors.binpart')
+                if len(references) != len(sectors) * 4096:
+                    raise ValueError('原厂参考扇区长度不符。')
+                factory = partial(restore_reference, sector_bytes=references, sectors=sectors)
+            else:
+                factory = archive.read('factory.spi')
+                verify_backup(factory)
         vsb = verified_file(args.vsb, 45312, config['vsb'])
-        target = verified_file(args.bin, len(factory), config['bin'])
-        profile = config['profile']
+        target = verified_file(args.bin, 983040, config['bin'])
         if args.action == 'check':
             ProvisionConnection()  # Resolve local libusb without opening a device.
             print('VSB、DSP 镜像、原厂参考数据与本机 USB 支持检查通过。')
@@ -127,7 +154,7 @@ def main():
         progress_line(0, 'DSP 安装 · 正在检查 USB 维护模式')
         with connection as device:
             restore = args.action == 'restore'
-            count = install(device.control, vsb, factory if restore else target, factory, config['from'],
+            count = install(device.control, vsb, target, factory, config['from'],
                             profile=profile, start_write=start_write, restore=restore, report=progress_line)
         if restore:
             print(f'外部闪存恢复原厂并通过完整读回。更新 {count} 个扇区。下一步进入 IPL 恢复原厂 VSB。')
