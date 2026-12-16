@@ -1,0 +1,23 @@
+--- a/sim/bfin/bfin-sim.c
++++ b/sim/bfin/bfin-sim.c
+@@ -34,10 +34,16 @@
+ #include "dv-bfin_cec.h"
+ #include "dv-bfin_mmu.h"
+ 
+-#define HOST_LONG_WORD_SIZE (sizeof (long) * 8)
+-
+-#define SIGNEXTEND(v, n) \
+-  (((bs32)(v) << (HOST_LONG_WORD_SIZE - (n))) >> (HOST_LONG_WORD_SIZE - (n)))
++/* All immediate fields are target widths, independent of host long. */
++static inline int32_t
++bfin_signed_immediate (uint32_t value, unsigned bits)
++{
++  uint32_t sign = UINT32_C (1) << (bits - 1);
++  uint32_t mask = UINT32_MAX >> (32 - bits);
++  return (int64_t) ((value & mask) ^ sign) - (int64_t) sign;
++}
++
++#define SIGNEXTEND(v, n) bfin_signed_immediate ((v), (n))
+ 
+ static ATTRIBUTE_NORETURN void
+ illegal_instruction (SIM_CPU *cpu)

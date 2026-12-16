@@ -1,0 +1,403 @@
+/* T5.4 UART decode and foreground FX control. Only the foreground job
+   changes the graph. R0/R1 at uart are the stock object and MIDI packet. */
+.text
+JUMP.L uart;
+JUMP.L worker;
+JUMP.L stock_load_gate;
+
+.macro ADDR reg, value
+    \reg\().L = \value & 0xffff;
+    \reg\().H = (\value >> 16) & 0xffff;
+.endm
+.macro INVOKE value
+    ADDR P1, \value
+    CALL (P1);
+.endm
+
+/* STATE words/bytes. Active source ids are one-based. 0 means absent.
+   NATIVE bits: physical pad, HOLD, latched effect. Primary owner == 1
+   means a framed central source; owner >=2 means a temporary wheel/key. */
+.equ RX_HEADER, 0
+.equ RX_PHASE, 1
+.equ RX_X, 2
+.equ RX_Y, 3
+.equ NATIVE, 4
+.equ NATIVE_PROGRAM, 5
+.equ NATIVE_X, 6
+.equ NATIVE_Y, 7
+.equ PRIMARY, 8
+.equ NATIVE_DEPTH, 11
+.equ PRIMARY_PROGRAM, 12
+.equ NATIVE_DEPTH_KNOWN, 13
+.equ LOADING, 14
+.equ WAKE, 15
+.equ GENERATION, 16
+.equ INPUT_FX, 86
+
+uart:
+    LINK 12;
+    [--SP] = (R7:4,P5:3);
+    SP += -12;
+    R7 = R0;
+    R6 = R1;
+    P0 = R1;
+    R4 = B[P0+8] (Z);
+    R5 = B[P0+9] (Z);
+    R2 = B[P0+10] (Z);
+    ADDR P5, STATE
+    R1 = 0xc6 (X);
+    CC = R4 == R1;
+    IF CC JUMP program;
+    R1 = 0xb6 (X);
+    CC = R4 == R1;
+    IF !CC JUMP pass_ordinary;
+    R1 = 0x78 (X);
+    CC = R5 == R1;
+    IF CC JUMP header;
+    R1 = B[P5+RX_PHASE] (Z);
+    CC = R1 == 0;
+    IF CC JUMP native_control;
+    /* Exact X, Y, program order. Never feed accepted frame fields
+       into the stock CC table. Another 78 header always resynchronizes. */
+    R1 += 0xb;
+    CC = R5 == R1;
+    IF !CC JUMP invalid_field;
+    R1 = 127 (X);
+    CC = R1 < R2 (IU);
+    IF CC JUMP invalid_field;
+    R3 = 0xc (X);
+    CC = R5 == R3;
+    IF CC JUMP store_x;
+    R3 = 0xd (X);
+    CC = R5 == R3;
+    IF CC JUMP store_y;
+    R1 = INPUT_FX (X);
+    CC = R2 < R1 (IU);
+    IF !CC JUMP invalid_field;
+    R3 = B[P5+RX_Y] (Z);
+    JUMP completed;
+
+program:
+    R1 = 0;
+    B[P5+RX_PHASE] = R1;
+    R1 = 120 (X);
+    CC = R5 < R1 (IU);
+    IF !CC JUMP pass_ordinary;
+    B[P5+NATIVE_PROGRAM] = R5;
+    R1 = INPUT_FX (X);
+    CC = R5 < R1 (IU);
+    IF CC JUMP pass_ordinary;
+    R0=0; [P5+32]=R0;
+    CALL request_service;
+    JUMP pass_ordinary;
+
+header:
+    R0 = 0;
+    B[P5+RX_PHASE] = R0;
+    CC = R2 == 0;
+    IF CC JUMP pass_ordinary;
+    R1 = 9 (X);
+    CC = R2 <= R1 (IU);
+    IF CC JUMP open_frame;
+    R1 = 0x11 (X);
+    CC = R2 < R1 (IU);
+    IF CC JUMP pass_ordinary;
+    R1 = 0x19 (X);
+    CC = R2 <= R1 (IU);
+    IF CC JUMP send_stop;
+    R1 = 0x21 (X);
+    CC = R2 < R1 (IU);
+    IF CC JUMP pass_ordinary;
+    R1 = 0x29 (X);
+    CC = R2 <= R1 (IU);
+    IF CC JUMP open_frame;
+    JUMP pass_ordinary;
+send_stop:
+    R1 = R2;
+    JUMP schedule;
+open_frame:
+    B[P5+RX_HEADER] = R2;
+    R0 = 1;
+    B[P5+RX_PHASE] = R0;
+    JUMP consumed;
+
+store_x:
+    B[P5+RX_X] = R2;
+    R1 = 2;
+    B[P5+RX_PHASE] = R1;
+    JUMP consumed;
+
+store_y:
+    R1 = B[P5+RX_HEADER] (Z);
+    R0 = 0x21 (X);
+    CC = R1 < R0 (IU);
+    IF !CC JUMP finish_xy;
+    B[P5+RX_Y] = R2;
+    R1 = 3;
+    B[P5+RX_PHASE] = R1;
+    JUMP consumed;
+finish_xy:
+    R3 = R2;
+    R2 = 0;
+completed:
+    R0 = 0;
+    B[P5+RX_PHASE] = R0;
+    R1 = B[P5+RX_HEADER] (Z);
+    R0 = B[P5+RX_X] (Z);
+    R0 <<= 8;
+    R3 <<= 16;
+    R2 <<= 24;
+    R1 = R1 | R0;
+    R1 = R1 | R3;
+    R1 = R1 | R2;
+schedule:
+    /* The single desired owner, X, Y and program fit an aligned word.
+       Only the foreground touches the factory effect loader. */
+    R4=R1.B (Z);
+    R0=[P5+32]; R2=R0.B (Z);
+    R3=0x21 (X); CC=R4<R3 (IU); IF CC JUMP not_move;
+    R4+=-32; CC=R4==R2; IF !CC JUMP consumed;
+    R0>>=24; R0<<=24;
+    R1>>=8; R1<<=8;
+    R1=R1|R0; R1=R1|R4;
+    JUMP store;
+not_move:
+    R3=0x11 (X); CC=R4<R3 (IU); IF CC JUMP start;
+    R4+=-16; CC=R4==R2; IF !CC JUMP consumed;
+    R1=0; JUMP record;
+start:
+    R0=B[P5+NATIVE_PROGRAM] (Z);
+    R2=INPUT_FX (X); CC=R0<R2 (IU); IF !CC JUMP consumed;
+record:
+    R0=[P5+16]; R0+=1; [P5+16]=R0;
+store:
+    [P5+32]=R1;
+    CALL request_service;
+    JUMP consumed;
+request_service:
+    SSYNC;
+    R0 = B[P5+WAKE] (Z);
+    CC = R0 == 0;
+    IF !CC JUMP return_wake;
+    LINK 12;
+    R0 = 1;
+    B[P5+WAKE] = R0;
+    SSYNC;
+    R0 = 0x4f (X);
+    R1 = 0;
+    INVOKE 0xb02394
+    UNLINK;
+return_wake:
+    RTS;
+
+invalid_field:
+    R0 = 0;
+    B[P5+RX_PHASE] = R0;
+    R3 = 0xc (X);
+    CC = R5 == R3;
+    IF CC JUMP consumed;
+    R3 += 1;
+    CC = R5 == R3;
+    IF CC JUMP consumed;
+    R3 += 1;
+    CC = R5 == R3;
+    IF CC JUMP consumed;
+
+native_control:
+    R3 = 0xc (X);
+    CC = R5 == R3;
+    IF CC JUMP save_x;
+    R3 += 1;
+    CC = R5 == R3;
+    IF CC JUMP save_y;
+    R1 = 0x6e (X);
+    CC = R5 == R1;
+    IF CC JUMP save_depth;
+    R1 = 0x5c (X);
+    CC = R5 == R1;
+    IF CC JUMP native_touch;
+    R1 = 0x5f (X);
+    CC = R5 == R1;
+    IF CC JUMP native_hold;
+    JUMP pass_ordinary;
+
+save_x:
+    B[P5+NATIVE_X] = R2;
+    JUMP pass_if_native;
+save_y:
+    B[P5+NATIVE_Y] = R2;
+    JUMP pass_if_native;
+save_depth:
+    B[P5+NATIVE_DEPTH] = R2;
+    R3 = 1;
+    B[P5+NATIVE_DEPTH_KNOWN] = R3;
+    JUMP pass_if_native;
+
+native_touch:
+    R0 = B[P5+NATIVE] (Z);
+    R1 = 64 (X);
+    CC = R2 < R1 (IU);
+    IF CC JUMP native_touch_up;
+    BITSET(R0,0);
+    BITSET(R0,2);
+    JUMP save_native;
+native_touch_up:
+    BITCLR(R0,0);
+    CC = BITTST(R0,1);
+    IF CC JUMP save_native;
+    BITCLR(R0,2);
+    JUMP save_native;
+native_hold:
+    R0 = B[P5+NATIVE] (Z);
+    R1 = 64 (X);
+    CC = R2 < R1 (IU);
+    IF CC JUMP native_hold_off;
+    BITSET(R0,1);
+    JUMP save_native;
+native_hold_off:
+    BITCLR(R0,1);
+    CC = BITTST(R0,0);
+    IF CC JUMP save_native;
+    BITCLR(R0,2);
+save_native:
+    B[P5+NATIVE] = R0;
+pass_if_native:
+    R0 = B[P5+PRIMARY] (Z);
+    CC = R0 == 0;
+    IF !CC JUMP consumed;
+pass_ordinary:
+    R0 = R7;
+    R1 = R6;
+    SP += 12;
+    (R7:4,P5:3) = [SP++];
+    UNLINK;
+    LINK 0;
+    ADDR P1, 0xe9df06
+    JUMP (P1);
+consumed:
+    SP += 12;
+    (R7:4,P5:3) = [SP++];
+    UNLINK;
+    RTS;
+
+worker:
+    P0 = R0;
+    R1 = B[P0+4] (Z);
+    R2 = 0x4f (X);
+    CC = R1 == R2;
+    IF CC JUMP service_mailbox;
+    LINK 16;
+    CALL stock_worker;
+    [SP+12] = R0;
+    CALL service_mailbox;
+    R0 = [SP+12];
+    UNLINK;
+    RTS;
+stock_worker:
+    /* Exact stock instructions displaced by the 12-byte far branch. */
+    LINK 0x20;
+    [SP+0x1c] = P5;
+    P5 = R0;
+    R1 = 0x50 (X);
+    ADDR P1, 0xffa0afa6
+    JUMP (P1);
+
+service_mailbox:
+    ADDR P0, STATE
+    R0 = B[P0+WAKE] (Z);
+    CC = R0 == 0;
+    IF CC JUMP no_work;
+    LINK 12;
+    [--SP] = (R7:4,P5:3);
+    SP += -12;
+    ADDR P5, STATE
+    R0=0; B[P5+WAKE]=R0; SSYNC;
+    R7=[P5+32]; R4=R7.B (Z);
+    R6=B[P5+PRIMARY] (Z);
+    CC=R4==0; IF CC JUMP restore;
+    B[P5+PRIMARY]=R4;
+    R0=R7>>24; R1=B[P5+PRIMARY_PROGRAM] (Z);
+    CC=R6==0; IF CC JUMP load;
+    CC=R0==R1; IF !CC JUMP load;
+    CALL primary_position;
+    JUMP commit;
+load:
+    B[P5+PRIMARY_PROGRAM]=R0;
+    CALL load_one;
+    R0=R7>>24;
+    CALL prime_primary;
+    R0=0;
+    INVOKE 0xadca28
+    CALL primary_position;
+    R0=127 (X);
+    INVOKE 0xade4aa
+    JUMP commit;
+restore:
+    CC=R6==0; IF CC JUMP commit;
+    R0=B[P5+NATIVE_PROGRAM] (Z);
+    CALL load_one;
+restore_gate:
+    R0 = B[P5+NATIVE] (Z);
+    CC = BITTST(R0,1);
+    R0 = CC;
+    INVOKE 0xadca28
+    R0 = B[P5+NATIVE_X] (Z);
+    R1 = B[P5+NATIVE_Y] (Z);
+    R2 = 516 (X);
+    R0 *= R2;
+    R1 *= R2;
+    R2 = B[P5+NATIVE] (Z);
+    CC = BITTST(R2,2);
+    R2 = 0xffff (Z);
+    R3 = 0;
+    IF !CC R2 = R3;
+    INVOKE 0xade58e
+    R0 = B[P5+NATIVE_DEPTH_KNOWN] (Z);
+    CC = R0 == 0;
+    IF CC JUMP clear_primary;
+    R1 = B[P5+NATIVE_DEPTH] (Z);
+    ADDR R0, 0xff803b6c
+    INVOKE 0xe9d6a6
+clear_primary:
+    R0 = 0;
+    B[P5+PRIMARY] = R0;
+commit:
+    [P5+28]=R7;
+    R0=[P5+20]; R0+=1; [P5+20]=R0;
+service_done:
+    SP += 12;
+    (R7:4,P5:3) = [SP++];
+    UNLINK;
+no_work:
+    RTS;
+
+load_one:
+    LINK 12;
+    R1=1; B[P5+LOADING]=R1;
+    INVOKE PRIMARY_LOADER
+    R1=0; B[P5+LOADING]=R1;
+    R1=[P5+24]; R1+=1; [P5+24]=R1;
+    UNLINK; RTS;
+primary_position:
+    LINK 12;
+    R0 = R7 >> 8;
+    R0 = R0.B (Z);
+    R1 = R7 >> 16;
+    R1 = R1.B (Z);
+    R2 = 516 (X);
+    R0 *= R2;
+    R1 *= R2;
+    R2 = 0xffff (Z);
+    INVOKE 0xade58e
+    UNLINK;
+    RTS;
+
+stock_load_gate:
+    ADDR P0, STATE
+    R1=B[P0+PRIMARY] (Z);
+    CC=R1==0; IF !CC JUMP defer;
+    ADDR P1, PRIMARY_LOADER
+    JUMP (P1);
+defer:
+    RTS;
+.balign 4

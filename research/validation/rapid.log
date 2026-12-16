@@ -1,0 +1,6 @@
+('38c66de42c2ccbd051b2e36c09ed90f8cd5c0438c4fa5c49319c940307e35c99', '58f8b0bbf5a05d21a6c96d55c13913509c2a51c60e22bc4c7a86584a00d211d8', 'e00253cf46b8759a8d1c805d9b1af6f128c7b93657b03991708ecaae57139591')
+PASS 50 consecutive selections with audio blocks and release
+PASS rolling memory 66 (-15077, -15078, 9923, 9922)
+PASS rolling memory 77 (9922, 9923, -15078, -15077)
+PASS rolling memory 80 (9922, 9923, -15078, -15077)
+PASS rolling memory 83 (9922, 9923, -15078, -15077)

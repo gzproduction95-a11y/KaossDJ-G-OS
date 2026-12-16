@@ -1,0 +1,167 @@
+{
+  "title": "KaossDJ-G 2.0",
+  "pages": [
+    {
+      "title": "接线、播放与录音",
+      "intro": "把背面开关拨到 Standalone，再接 USB。默认用 RCA 接 A、B，像原来一样混音、预听和加效果。",
+      "sections": [
+        [
+          "选开机档位",
+          "正常插线是 2 进 4 出，48 kHz，播放为 24 位。按住 Tap 再插线是 2 进 6 出，48 kHz，播放为 16 位。Controller 档照常使用原有控制器功能。"
+        ],
+        [
+          "把电脑或手机的声音送进机器",
+          "电脑把 KAOSS DJ 选作输出，启用 1/2 和 3/4。按住中央 Touch Pad Mode，点 Browse 左边的 A，切到 A-U 后接收 1/2。点右边的 B，切到 b-U 后接收 3/4。原组合再按一次切回 RCA。两路各自切换。手机 App 只输出立体声时，使用 1/2 和 Deck A。"
+        ],
+        [
+          "录下两路加效果的混音",
+          "在 Live 或其他录音软件里选 KAOSS DJ 为输入，录立体声 1/2。Live 里新建音频轨，选 Ext. In 1/2，监听设 Off，再准备录音。请把录音轨的回送关掉，避免再次进入 KAOSS DJ。iPhone 上在支持 USB 音频输入的 App 里录音。"
+        ],
+        [
+          "Master 与耳机",
+          "USB 录音取 Master 旋钮前的信号。A、B 的混音和 KAOSS 效果会录进去，Master 旋钮只调后面的主输出。六出档的 5/6 只送耳机，可和 A/B 耳机 Cue 一起听。原耳机 Balance 仍控制 Master 与 Cue 的监听比例。"
+        ]
+      ],
+      "language": "中文"
+    },
+    {
+      "title": "演奏与效果分配",
+      "intro": "中央 XY 板、左右转盘和实体快捷键可以交替调用效果。每次只运行一个效果。",
+      "sections": [
+        [
+          "中央 XY 板",
+          "用显示屏下方的旋钮选原厂效果。点亮要加效果的 Deck FX 键，再摸中央板。Hold 可保持效果。"
+        ],
+        [
+          "转盘",
+          "碰上、右、下、左任一区域时，立即调用该区效果。触点是 X 轴中点，顺时针加、逆时针减。Pitch 推子调 Y。出厂分配按上、右、下、左排列，左盘为 52、34、14、01，右盘为 75、42、63、48。"
+        ],
+        [
+          "Shift、Play、Sync、Cue",
+          "每边四个键初始为空。单按已分配的键，X、Y 都从中心开始。按住键再滑中央板，可调整它的 XY。抬起触板时只要键还按着，就保持最后的参数。"
+        ],
+        [
+          "谁控制效果",
+          "最后触发的效果接管。松开后回到仍按住的上一个。全松后屏幕显示中央效果号，Hold 和效果尾音按原厂方式处理。先按快捷键再碰中央板时，中央板用于调该键的 XY。"
+        ],
+        [
+          "改分配",
+          "机身旋钮选 01–86，按住任意一颗 Loop/Hot Cue，再长按任意一侧的目标盘区或键。约 0.6 秒后屏幕一闪即可松手。也可在 kantrol 的「效果分配」里点槽位、选编号、点应用。按键可选 00 清空。"
+        ],
+        [
+          "关机后保留",
+          "支持保存的机器会自动写入分配。断电前等 kantrol 显示「已保存到机器」。显示「仅本次有效」时，分配只保留到本次关机。"
+        ]
+      ],
+      "language": "中文"
+    },
+    {
+      "title": "BPM、同步与监视",
+      "intro": "中央 Touch Pad Mode 管输入和时钟。两侧 Loop/Hot Cue 负责原 Shift 组合和效果分配。",
+      "sections": [
+        [
+          "查看与手动定速",
+          "短按 Tap 看 BPM，连续跟着节拍敲 Tap 可以定速。显示 123. 代表 123.5 BPM。按住 Tap，转屏幕下方的效果旋钮，左一格减半，右一格翻倍。"
+        ],
+        [
+          "按 A 或 B 自动测速",
+          "让目标通道播放音乐。按住 Tap，再按住 Browse 旁的 A 或 B。约 4 秒后，屏幕按确认下来的速度闪烁，第一闪即可松手。可先跟着音乐敲四下 Tap，再开始测速，给机器一个参考速度。"
+        ],
+        [
+          "切换 USB MIDI Clock",
+          "按住中央 Touch Pad Mode，多次点 Tap，松开 Mode 生效。In 接收外部时钟，Out 发送本机时钟，OFF 关闭收发，Aut 有外部时钟时跟随。让 Live 带动机器时，打开 Live 对 KAOSS DJ 输出端口的 Sync，再开始播放。"
+        ],
+        [
+          "按拍启动循环",
+          "中央的 66–86 号效果可按拍量化。当外部播放时钟已锁定，或机器在 Out 档自己发钟时，提前触碰中央板，循环在下一拍触发。触发前松手可取消，Hold 可保持。"
+        ],
+        [
+          "用 kantrol 看机器状态",
+          "普通开机后点「连接设备」，可看音源、效果、XY、BPM 和 MIDI。点「监视 DSP」看定期音频快照，需先让录音软件选 KAOSS DJ 为输入。深度只读维护时，先退出把 KAOSS DJ 作为声卡的软件，再按 A+B 插线进 USb。"
+        ]
+      ],
+      "language": "中文"
+    },
+    {
+      "title": "Connect, play and record",
+      "intro": "Set the rear switch to Standalone before connecting USB. A and B start on their RCA inputs, ready for mixing, cueing and effects.",
+      "sections": [
+        [
+          "Choose the startup mode",
+          "Connect USB normally for 2 inputs and 4 outputs at 48 kHz, with 24-bit playback. Hold Tap while connecting for 2 inputs and 6 outputs at 48 kHz, with 16-bit playback. The Controller switch position retains the original controller behavior."
+        ],
+        [
+          "Play audio from a computer or phone",
+          "Select KAOSS DJ as the computer output and enable 1/2 and 3/4. Hold the central Touch Pad Mode button and press A beside Browse. A-U routes USB 1/2 to Deck A. Use B the same way for b-U and USB 3/4. Repeat the shortcut to return that deck to RCA. For a phone app with stereo output, use 1/2 and Deck A."
+        ],
+        [
+          "Record the mix and effects",
+          "In your recorder, select KAOSS DJ and record stereo input 1/2. In Live, create an audio track, choose Ext. In 1/2, set Monitor to Off and arm the track. Disable the recording track's sends and output to the device to prevent a feedback loop. On iPhone, use an app that supports USB audio input."
+        ],
+        [
+          "Master output and headphones",
+          "USB records the A/B mix and KAOSS effects before the Master knob. The knob sets the main output volume. In six-output mode, 5/6 goes to headphones only and can play alongside A/B headphone cues. The headphone Balance knob still sets the blend of Master and Cue."
+        ]
+      ],
+      "language": "EN"
+    },
+    {
+      "title": "Play and assign effects",
+      "intro": "The center XY pad, both jog wheels and the shortcut keys share the effects engine. One effect runs at a time.",
+      "sections": [
+        [
+          "Center XY pad",
+          "Select a factory effect with the knob below the display. Turn on FX for the deck you want to process and touch the pad. Hold can sustain the effect."
+        ],
+        [
+          "Jog wheels",
+          "Touch the top, right, bottom or left zone to start its effect. X starts at the midpoint. Turn clockwise to increase X or counterclockwise to decrease it. The Pitch fader controls Y. Default presets in zone order are 52, 34, 14, 01 on the left and 75, 42, 63, 48 on the right."
+        ],
+        [
+          "Shift, Play, Sync and Cue",
+          "All four keys on each deck start empty. Press an assigned key to start its effect with X and Y centered. Hold the key and use the center pad to adjust XY. Lift your finger from the pad while holding the key to retain the last values."
+        ],
+        [
+          "Switch between effects",
+          "The most recent trigger takes over. Release it to return to the one you are still holding. With all controls released, the display shows the center preset. Factory Hold and effect tails still apply. If you press a shortcut before touching the pad, the pad adjusts that shortcut."
+        ],
+        [
+          "Change an assignment",
+          "Select 01–86 on the device. Hold either Loop/Hot Cue button, then hold the target zone or key on either side. Release at the first flash after about 0.6 seconds. In kantrol, choose the slot and effect in FX Slots and click Apply. Choose 00 to clear a key."
+        ],
+        [
+          "Keep assignments after power-off",
+          "Supported devices save changes automatically. Wait for Saved on device in kantrol before disconnecting. When the app shows Session only, the changes last until power-off."
+        ]
+      ],
+      "language": "EN"
+    },
+    {
+      "title": "Tempo, sync and monitoring",
+      "intro": "The central Touch Pad Mode button sets inputs and clock mode. Either Loop/Hot Cue button takes over the old Shift shortcuts and on-device assignment.",
+      "sections": [
+        [
+          "View or enter a tempo",
+          "Tap once to view BPM, or tap repeatedly in time to set it. A display of 123. means 123.5 BPM. Hold Tap and turn the effect knob below the display one step left to halve BPM or right to double it."
+        ],
+        [
+          "Measure Deck A or B",
+          "Play music on the chosen deck. Hold Tap and then hold A or B beside Browse. After about four seconds, the display flashes at the confirmed tempo. Release at the first flash. For a rough tempo hint, tap four beats before starting the measurement."
+        ],
+        [
+          "Choose the USB MIDI Clock mode",
+          "Hold the central Touch Pad Mode button and tap Tap to cycle. Release Touch Pad Mode to apply. In receives clock, Out sends it, OFF disables both, and Aut follows external clock when available. To sync from Live, enable Sync for the KAOSS DJ MIDI output and start playback."
+        ],
+        [
+          "Start loops on the beat",
+          "Center-pad effects 66–86 can start on the next beat when external playback clock is locked or the unit generates clock in Out mode. Release before the beat to cancel. Hold can sustain the trigger."
+        ],
+        [
+          "Monitor with kantrol",
+          "After a normal startup, click Connect to view sources, effects, XY, tempo and MIDI. Select KAOSS DJ as the input in your recorder before turning on Monitor DSP for periodic snapshots. For deeper read-only checks, quit apps using the unit as an audio interface and hold A+B while reconnecting until USb appears."
+        ]
+      ],
+      "language": "EN"
+    }
+  ]
+}

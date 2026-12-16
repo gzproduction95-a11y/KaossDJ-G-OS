@@ -1,24 +1,15 @@
-# 开发与本地准备
+# 开发与模拟 / Development and simulation
 
-仓库携带 1.1 的签名交付包和修改源码。安装、恢复以及重建需要从原项目放入以下本地文件。文件路径供现有安装和回归脚本使用。
+## 中文
 
-| 本地路径 | 用途 |
-| --- | --- |
-| `firmware/official/KaossDJ_v0106.vsb` | 原厂 1.06 更新文件，安装时校验版本，恢复时写回 |
-| `firmware/incoming/KAOSS-DJ_SPI_000000-0EFFFF_c22015.bin` | 本机原厂外部闪存备份，用于安装、恢复和重建 |
-| `firmware/incoming/KAOSS-DJ_KDJ5_2026-12-13_preflight.zip` | 启动区预检材料，用于离线重建 |
-| `firmware/固件交付/通用诊断-一次安装测试/Master-47c42e0b-a398-447e-a73b-2dfb33f89481.json` | 原机 ADC 回放样本 |
-| `firmware/固件交付/通用诊断-一次安装测试/Master-BE64B302-EAA6-41DB-9298-3E4B45FD5489.json` | 组合回归的第二份采样 |
-| `firmware/固件交付/KDP8-R6/探针-20261214-024305-a4da64.json` | 帧标记回放样本 |
+- **kantrol**。运行 `bash development/modern-updater/build-gui.sh build`。需要 macOS、Xcode 命令行工具和 Python 3。生成 arm64/x86_64 通用应用和监视运行包。使用 USB 监视或安装还需本机 libusb。
+- **固件**。T5.7 源码和回归入口位于 `development/standalone-usb-recording/six/t57/`。从 `six/` 运行 `bash t57/check.sh delta desk controller_check`，需要[外部文件](External-Inputs.md)中的精确镜像、Python 3.12、Unicorn、Clang 和 Blackfin 工具链。脚本沿用历史目录名与校验值，部分回归还需要私有设备样本。发布签名密钥由发布者本地保管。
+- **模拟器**。ARM 使用 Unicorn。Blackfin 使用 GNU GDB 15.2 的指令模拟器和本项目的一处[符号扩展修正](../development/standalone-usb-recording/dsp_gain_reconstruction_sim.patch)。编译见[模拟器说明](../development/standalone-usb-recording/GNU-Blackfin模拟器.md)。USB、SSI 和 EEPROM 由测试程序提供模型，测试台不模拟整台硬件。旧脚本里的原机记录、录音、旧生成物与机器特定路径只用于历史复现。
+- **重建 PDF**。从仓库根目录运行 `swift tools/render-manual.swift docs/manual.json docs/KaossDJ-G-2.0-User-Guide.pdf`。
 
-原厂更新文件和本机回滚镜像应通过现有脚本的 SHA-256 核验。测试环境需要 macOS 命令行开发工具、Python 3、Unicorn，以及 Blackfin 汇编器、objcopy 和指令模拟器。将下列工具路径替换为本机位置，即可进行离线构建检查。
+## English
 
-```sh
-cd firmware/standalone-usb-recording
-python3 -B build_r8.py --assembler /path/to/bfin-as --objcopy /path/to/bfin-objcopy
-python3 -B check_r8_audio.py --sim /path/to/bfin-sim --assembler /path/to/bfin-as --objcopy /path/to/bfin-objcopy
-```
-
-仓库根目录可执行 `shasum -a 256 -c SHA256SUMS` 校验交付文件。重新构建 GUI 使用 `sh firmware/modern-updater/build-gui.sh`。GUI 的原厂及诊断资源随已签名应用提供。发布签名私钥由维护者本地管理，构建后的镜像需要匹配 Git 版本中的签名才能用随附工具安装。
-
-`main` 作为已确认版本基线。提交记录用于开发追踪，`v1.1` 标记本次可安装版本。
+- **kantrol**. Run `bash development/modern-updater/build-gui.sh build` on macOS with Xcode command line tools and Python 3. This builds a universal arm64/x86_64 app and its monitoring bundle. USB monitoring and installation also require a local libusb.
+- **Firmware**. T5.7 source and regressions are in `development/standalone-usb-recording/six/t57/`. From `six/`, run `bash t57/check.sh delta desk controller_check` after obtaining the exact [external inputs](External-Inputs.md), Python 3.12, Unicorn, Clang and the Blackfin toolchain. The scripts preserve historical paths and hashes. Some regressions also depend on private hardware captures. Release signing keys are kept by the publisher.
+- **Simulation**. ARM uses Unicorn. Blackfin uses the GNU GDB 15.2 simulator with a [sign-extension fix](../development/standalone-usb-recording/dsp_gain_reconstruction_sim.patch). See the [simulator build notes](../development/standalone-usb-recording/GNU-Blackfin模拟器.md). Tests model USB, SSI and EEPROM around CPU instruction execution. Historical logs and scripts may refer to local recordings and generated fixtures.
+- **Rebuild the manual**. From the root, run `swift tools/render-manual.swift docs/manual.json docs/KaossDJ-G-2.0-User-Guide.pdf`.

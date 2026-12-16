@@ -1,0 +1,9 @@
+('38c66de42c2ccbd051b2e36c09ed90f8cd5c0438c4fa5c49319c940307e35c99', '58f8b0bbf5a05d21a6c96d55c13913509c2a51c60e22bc4c7a86584a00d211d8', 'e00253cf46b8759a8d1c805d9b1af6f128c7b93657b03991708ecaae57139591')
+PASS 50 held native -> right -> left -> native 4 0x20005f40
+PASS live pages and physical controls 4
+PASS both Shift slots, last down and release fallback x50 4
+PASS key pad jog latest and fallback x50 4 0x20005f40
+PASS 50 held native -> right -> left -> native 6 0x20005f40
+PASS live pages and physical controls 6
+PASS both Shift slots, last down and release fallback x50 6
+PASS key pad jog latest and fallback x50 6 0x20005f40

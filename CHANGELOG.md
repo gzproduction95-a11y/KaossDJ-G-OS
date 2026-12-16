@@ -1,0 +1,25 @@
+# 版本记录 / Changelog
+
+## 2.0
+
+### 中文
+
+- 从 R8 的旋钮前 USB 回录延伸到双 Deck USB 播放、独立 RCA/USB 切换，以及六出档独立耳机 5/6。
+- 加入 USB MIDI Clock、中央 Looper 量化、Tap+A/B 分通道测速。
+- 16 个单效果槽。两颗 Loop/Hot Cue 等效，原 Shift 成为可分配键。支持机身和 kantrol 分配，以及受支持设备上的保存。
+- kantrol 2.3 将升级、实时监视、效果分配和只读维护放入同一界面。DSP 安装显示进度。
+- T5.7 与 T5.6 的 Controller 对照及共用 DSP 字节比较通过。T5.7 真机验收待完成。
+
+### English
+
+- Extends R8 pre-Master recording with dual-deck USB playback, independent RCA/USB switching and dedicated headphone outputs 5/6 in six-output mode.
+- Adds USB MIDI Clock, center-pad looper quantization and per-deck Tap+A/B tempo detection.
+- Provides 16 single-effect slots. Both Loop/Hot Cue buttons act as Shift. Both former Shift keys are assignable. Program slots on the device or in kantrol, with persistence on supported hardware.
+- kantrol 2.3 combines firmware installation, live monitoring, FX assignment and read-only maintenance, with DSP install progress.
+- T5.7 passed Controller regression against T5.6, including byte comparison of shared DSP code. Hardware acceptance for T5.7 is pending.
+
+## 1.1
+
+R8 实机验证了独立模式下旋钮前的 USB Master 回录。1.1 是项目的上一个版本。
+
+R8 verified pre-Master-knob USB recording in Standalone on hardware. Version 1.1 is the project's previous release.

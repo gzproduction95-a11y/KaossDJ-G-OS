@@ -1,0 +1,5 @@
+('38c66de42c2ccbd051b2e36c09ed90f8cd5c0438c4fa5c49319c940307e35c99', '58f8b0bbf5a05d21a6c96d55c13913509c2a51c60e22bc4c7a86584a00d211d8', 'e00253cf46b8759a8d1c805d9b1af6f128c7b93657b03991708ecaae57139591')
+changed sectors ['0x7f000', '0x8b000', '0x8c000'] diff 1550
+VSB delta 23 ['0x500e', '0x500f', '0xd2dc', '0xd2ea', '0xd326', '0xd344', '0xd345', '0xd346', '0xd347', '0xde18', '0xde19', '0xde1a', '0xde1b', '0xe0e0', '0xe0e1', '0xe0e2', '0xe0e3', '0xe0e8', '0xe0e9', '0xe0ea', '0xe0eb', '0xe2b0', '0xef44']
+PASS DSP program byte-identical to T5.6; BIN changes only in Standalone ARM overlay and image checksum
+PASS T5.7 pair checks
