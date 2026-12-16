@@ -19,7 +19,7 @@ guard args.count == 3 else {
 let manual = try JSONDecoder().decode(Manual.self, from: Data(contentsOf: URL(fileURLWithPath: args[1])))
 let output = URL(fileURLWithPath: args[2])
 var bounds = CGRect(x: 0, y: 0, width: 595.28, height: 841.89)
-let attributes = [kCGPDFContextTitle: "KaossDJ-G 2.0 使用说明", kCGPDFContextAuthor: "KaossDJ-G OS"]
+let attributes = [kCGPDFContextTitle: manual.title + " · User Guide", kCGPDFContextAuthor: "KaossDJ-G OS"]
 guard let context = CGContext(output as CFURL, mediaBox: &bounds, attributes as CFDictionary) else {
     fatalError("Could not create PDF")
 }

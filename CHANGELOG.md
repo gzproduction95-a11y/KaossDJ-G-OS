@@ -1,5 +1,11 @@
 # 版本记录 / Changelog
 
+## 2.0.1
+
+独立模式按键亮灯、换效果期间原声连续、kantrol 修改保存提示。详见[中英文发布说明](docs/releases/v2.0.1.md)。
+
+Standalone button lamps, uninterrupted dry audio while switching effects, and clearer kantrol persistence status. See the [bilingual release notes](docs/releases/v2.0.1.md).
+
 ## 2.0
 
 ### 中文

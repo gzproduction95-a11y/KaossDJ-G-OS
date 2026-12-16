@@ -113,7 +113,7 @@ struct Console: View {
                 Text("KAOSS").foregroundColor(.white)
                 Text("DJ").foregroundColor(.hot)
             }.font(.system(size:23,weight:.black).italic()).padding(.leading,10).padding(.top,54)
-            Text("kantrol  /  2.3").tracking(1.4).digits(10,.medium).foregroundColor(.faint).padding(.leading,12).padding(.top,5)
+            Text("kantrol  /  2.4").tracking(1.4).digits(10,.medium).foregroundColor(.faint).padding(.leading,12).padding(.top,5)
             ForEach(SectionID.allCases,id:\.self) { id in
                 if id == .monitor || id == .update {
                     Text(id == .monitor ? L("演奏") : L("设备")).weakText().padding(.top,35).padding(.bottom,10).padding(.leading,12)
@@ -163,9 +163,11 @@ struct Console: View {
                 if app.section == .slots,let panel=live.panel,!live.stopping,!live.stale {
                     let ok = panel.storage=="saved" || panel.storage=="ready"
                     let pending = panel.storage=="saving"
-                    Label(panel.saveLabel,systemImage:ok ? "checkmark.circle" : pending ? "clock":"exclamationmark.circle")
+                    let failed = panel.storage=="error"
+                    Label(panel.saveLabel,systemImage:ok ? "checkmark.circle" : pending ? "clock" : failed ? "exclamationmark.circle" : "info.circle")
                         .font(.system(size:13,weight:.medium))
-                        .foregroundColor(ok ? .sky:pending ? .faint:.hot)
+                        .foregroundColor(ok ? .sky : failed ? .hot : .faint)
+                        .help(panel.saveHelp)
                 }
                 if app.section == .monitor {
                     Button {live.send("log",["on":!live.recording])} label:{

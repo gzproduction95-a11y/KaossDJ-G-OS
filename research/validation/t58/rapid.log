@@ -1,0 +1,5 @@
+PASS 50 consecutive selections with audio blocks and release
+PASS rolling memory 66 (-15077, -15078, 9923, 9922)
+PASS rolling memory 77 (9922, 9923, -15078, -15077)
+PASS rolling memory 80 (9922, 9923, -15078, -15077)
+PASS rolling memory 83 (9922, 9923, -15078, -15077)

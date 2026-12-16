@@ -1,0 +1,73 @@
+PASS inherited ELF carries 4 extension regions and 15 DSP edits
+PASS A 89.0 -> 89.0
+PASS A 89.05 -> 89.0
+PASS A 89.15 -> 89.0
+PASS A 89.25 -> 89.0
+PASS A 89.34 -> 89.0
+PASS A 89.35 -> 89.5
+PASS A 89.44 -> 89.5
+PASS A 89.45 -> 89.5
+PASS A 89.55 -> 89.5
+PASS A 89.64 -> 89.5
+PASS A 89.65 -> 90.0
+PASS A 89.75 -> 90.0
+PASS A 89.85 -> 90.0
+PASS A 89.94 -> 90.0
+PASS A 89.95 -> 90.0
+PASS A 89.98 -> 90.0
+PASS A 89.99 -> 90.0
+PASS A 90.01 -> 90.0
+PASS A 90.05 -> 90.0
+PASS A 139.97 -> 140.0
+PASS A 140.05 -> 140.0
+PASS A 119.5 -> 119.5
+PASS A 199.99 -> 200.0
+PASS B 89.0 -> 89.0
+PASS B 89.05 -> 89.0
+PASS B 89.15 -> 89.0
+PASS B 89.25 -> 89.0
+PASS B 89.34 -> 89.0
+PASS B 89.35 -> 89.5
+PASS B 89.44 -> 89.5
+PASS B 89.45 -> 89.5
+PASS B 89.55 -> 89.5
+PASS B 89.64 -> 89.5
+PASS B 89.65 -> 90.0
+PASS B 89.75 -> 90.0
+PASS B 89.85 -> 90.0
+PASS B 89.94 -> 90.0
+PASS B 89.95 -> 90.0
+PASS B 89.98 -> 90.0
+PASS B 89.99 -> 90.0
+PASS B 90.01 -> 90.0
+PASS B 90.05 -> 90.0
+PASS B 139.97 -> 140.0
+PASS B 140.05 -> 140.0
+PASS B 119.5 -> 119.5
+PASS B 199.99 -> 200.0
+PASS Aut external MIDI lock takes priority
+PASS 26001 BPM values 40.00 through 300.00 at native tempo application
+PASS T5 suite snap
+verified snap
+PASS synchronized snapshot, all 89 identifiers, original stereo, pre/post Master and actual TX
+PASS native UART into ARM, EP0 export, host decode 14398
+PASS actual T5 probe and ARM EP0 readout, 410 audio blocks match probe off
+PASS T5 suite probe
+verified probe
+PASS IPL e201b221e21bbdbfc710c4175020133aab53118ff5bdaad00463b10693bb6176 176 packets, every erase interruption ['0x5000', '0x5c00', '0x6000', '0x6400', '0x6c00', '0x7400', '0xa400', '0xa800', '0xb400', '0xc000', '0xc400', '0xd000', '0xdc00', '0xe000', '0xe800', '0xec00', '0xf000', '0xf400', '0xf800']
+PASS IPL e00253cf46b8759a8d1c805d9b1af6f128c7b93657b03991708ecaae57139591 176 packets, every erase interruption ['0x5000', '0x5c00', '0x6000', '0x6400', '0x6c00', '0x7400', '0xa400', '0xa800', '0xb400', '0xc000', '0xc400', '0xd000', '0xdc00', '0xe000', '0xe800', '0xec00', '0xf000', '0xf800']
+PASS IPL a15e48a3926e47bcb90dae2f6b2657a8adde3b102c687e0efabbba115156a2e5 176 packets, every erase interruption ['0x5000', '0x5c00', '0x6000', '0x6400', '0x6c00', '0x7400', '0x7800', '0x8400', '0x8800', '0x8c00', '0x9000', '0x9400', '0xa000', '0xa400', '0xa800', '0xb400', '0xb800', '0xc000', '0xc400', '0xd000', '0xd400', '0xd800', '0xdc00', '0xe000', '0xe800', '0xec00', '0xf000', '0xf400', '0xf800', '0xfc00']
+PASS native T4 → T5, extension first, ARM stage last; repeated install makes no writes
+PASS SPI interruption 2 full factory restore and reinstall
+PASS SPI interruption 288 full factory restore and reinstall
+PASS native T5 → T4 rollback, exact T4 BIN
+PASS bounded EP0, stale WEL, no-op, CRC both directions, source mismatch, JEDEC, SFDP, protection, silent erase/program
+PASS T5 suite recovery
+verified recovery
+PASS native SPI double-read via ARM USB, busy timeout, exact full image
+PASS T5 suite read
+verified read
+PASS updater plan and packaged helper bytes for T5 and exact T4 return, no signing
+PASS T5 suite package
+verified package
+PASS candidate verification complete

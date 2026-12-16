@@ -1,0 +1,6 @@
+PASS 4 modifier 0x4 all 16 slots, 2399 vs 2400, flash, both release orders, trigger and stop
+PASS 4 modifier 0x8000000 all 16 slots, 2399 vs 2400, flash, both release orders, trigger and stop
+PASS both held, either released, early cancel, both shifts saved after restart 4
+PASS 6 modifier 0x4 all 16 slots, 2399 vs 2400, flash, both release orders, trigger and stop
+PASS 6 modifier 0x8000000 all 16 slots, 2399 vs 2400, flash, both release orders, trigger and stop
+PASS both held, either released, early cancel, both shifts saved after restart 6

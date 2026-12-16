@@ -1,5 +1,5 @@
 {
-  "title": "KaossDJ-G 2.0",
+  "title": "KaossDJ-G 2.0.1",
   "pages": [
     {
       "title": "接线、播放与录音",
@@ -38,7 +38,7 @@
         ],
         [
           "Shift、Play、Sync、Cue",
-          "每边四个键初始为空。单按已分配的键，X、Y 都从中心开始。按住键再滑中央板，可调整它的 XY。抬起触板时只要键还按着，就保持最后的参数。"
+          "每边四个键初始为空。单按已分配的键，X、Y 都从中心开始。按住键再滑中央板，可调整它的 XY。抬起触板时只要键还按着，就保持最后的参数。 按住键时该键亮，松手灭。"
         ],
         [
           "谁控制效果",
@@ -50,7 +50,7 @@
         ],
         [
           "关机后保留",
-          "支持保存的机器会自动写入分配。断电前等 kantrol 显示「已保存到机器」。显示「仅本次有效」时，分配只保留到本次关机。"
+          "支持保存的机器会自动写入分配。断电前等 kantrol 显示「已保存到机器」。显示「本次开机有效」时，分配只保留到本次关机。"
         ]
       ],
       "language": "中文"
@@ -119,7 +119,7 @@
         ],
         [
           "Shift, Play, Sync and Cue",
-          "All four keys on each deck start empty. Press an assigned key to start its effect with X and Y centered. Hold the key and use the center pad to adjust XY. Lift your finger from the pad while holding the key to retain the last values."
+          "All four keys on each deck start empty. Press an assigned key to start its effect with X and Y centered. Hold the key and use the center pad to adjust XY. Lift your finger from the pad while holding the key to retain the last values. Each key lights while held."
         ],
         [
           "Switch between effects",
@@ -131,7 +131,7 @@
         ],
         [
           "Keep assignments after power-off",
-          "Supported devices save changes automatically. Wait for Saved on device in kantrol before disconnecting. When the app shows Session only, the changes last until power-off."
+          "Supported devices save changes automatically. Wait for Saved on device in kantrol before disconnecting. When the app shows Until power-off, the changes last until power-off."
         ]
       ],
       "language": "EN"

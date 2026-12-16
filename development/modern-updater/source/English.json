@@ -256,7 +256,10 @@
   "已保存到机器": "Saved on device",
   "保存未确认，请检查设备": "Save not verified · Check device",
   "存储区已占用，仅本次有效": "Storage in use · Session only",
-  "芯片版本不支持，仅本次有效": "Unsupported chip · Session only",
+  "本次开机有效": "Until power-off",
+  "这版固件未启用此主控版本的断电保存。分配会立即生效，关机后恢复默认。": "This firmware does not enable saving on this MCU revision. Assignments apply immediately and reset at power-off.",
+  "机器的保存区已有其他资料。分配会立即生效，关机后恢复默认。": "The storage area is already in use. Assignments apply immediately and reset at power-off.",
+  "机器未能确认写入。断电前请记录当前分配。": "The device could not verify the write. Record your current assignments before powering off.",
   "仅本次有效": "Session only",
   "正在自动保存。请等到显示已保存再断电。": "Wait for “Saved on device” before disconnecting USB.",
   "选择盘区或按键，搜索效果后点应用。按键选 00 可清空。": "Pick a slot, search for an effect and click Apply. Use 00 to clear a key."

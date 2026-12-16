@@ -17,6 +17,20 @@ struct PanelInfo: Decodable {
     let owner: String
     let direct, assign_idle: Bool
     var storage:String?
+    var device_id:String?
+    var saveHelp:String {
+        switch storage {
+        case "unsupported":
+            let details = L("这版固件未启用此主控版本的断电保存。分配会立即生效，关机后恢复默认。")
+            return device_id.map { details + "  (" + $0 + ")" } ?? details
+        case "occupied":
+            return L("机器的保存区已有其他资料。分配会立即生效，关机后恢复默认。")
+        case "error":
+            return L("机器未能确认写入。断电前请记录当前分配。")
+        default:
+            return saveLabel
+        }
+    }
     var saveLabel:String {
         switch storage {
         case "ready":return L("自动保存已就绪")
@@ -24,7 +38,7 @@ struct PanelInfo: Decodable {
         case "saved":return L("已保存到机器")
         case "error":return L("保存未确认，请检查设备")
         case "occupied":return L("存储区已占用，仅本次有效")
-        case "unsupported":return L("芯片版本不支持，仅本次有效")
+        case "unsupported":return L("本次开机有效")
         default:return L("仅本次有效")
         }
     }

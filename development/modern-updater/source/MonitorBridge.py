@@ -38,7 +38,7 @@ def service(control, out, args):
 # Shift slots before prev[] and extends the list of owners by two.
 legacy_panel=core.panel
 def decode_panel(page):
-    if not page or len(page)!=40 or page[20]!=0x57:
+    if not page or len(page)!=40 or page[20] not in (0x57,0x58):
         return legacy_panel(page)
     if page[0]>11 or any(v>86 for v in page[4:20]) or not all(page[4:12]):
         raise RuntimeError('未读到兼容面板，请普通开机并确认两步固件均已安装。')
@@ -61,13 +61,13 @@ class Monitor:
         core.checked(self.get)
         header=self.get(19)
         core.panel(header)
-        self.end=20 if header[20]==0x57 else 18
+        self.end=20 if header[20] in (0x57,0x58) else 18
         self.tag=header[self.end]
-        self.direct=self.tag in (0x55,0x56,0x57)
-        self.version={0x55:'T5.5',0x56:'T5.6',0x57:'T5.7'}.get(self.tag,'T5.4')
+        self.direct=self.tag in (0x55,0x56,0x57,0x58)
+        self.version={0x55:'T5.5',0x56:'T5.6',0x57:'T5.7',0x58:'T5.8'}.get(self.tag,'T5.4')
 
     def get(self,k):
-        if not (0<=k<35 or (k==35 and self.tag in (0x56,0x57))):raise ValueError('未知页面')
+        if not (0<=k<35 or (k==35 and self.tag in (0x56,0x57,0x58))):raise ValueError('未知页面')
         v=self.request(k)
         if not v or len(v)!=40:raise RuntimeError('未读到兼容面板，请普通开机并确认两步固件均已安装。')
         return v
@@ -77,7 +77,7 @@ class Monitor:
         return page[0] or page[w] or page[w+4]
 
     def storage(self,page):
-        if self.tag not in (0x56,0x57):return dict(storage="volatile")
+        if self.tag not in (0x56,0x57,0x58):return dict(storage="volatile")
         if page[self.end]!=self.tag:raise RuntimeError("分配模式已变化，请重新连接。")
         s=self.get(35)
         offset=4 if self.end==20 else 0

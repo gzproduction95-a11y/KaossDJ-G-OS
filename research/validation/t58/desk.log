@@ -1,0 +1,8 @@
+PASS 50 held native -> right -> left -> native 4 0x20005f40
+PASS live pages and physical controls 4
+PASS both Shift slots, last down and release fallback x50 4
+PASS key pad jog latest and fallback x50 4 0x20005f40
+PASS 50 held native -> right -> left -> native 6 0x20005f40
+PASS live pages and physical controls 6
+PASS both Shift slots, last down and release fallback x50 6
+PASS key pad jog latest and fallback x50 6 0x20005f40

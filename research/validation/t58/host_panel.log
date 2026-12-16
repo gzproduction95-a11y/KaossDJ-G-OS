@@ -1,0 +1,4 @@
+PASS kantrol applies T5.8 slots and reports owner and correct persistence 4 0x18050101
+PASS kantrol applies T5.8 slots and reports owner and correct persistence 4 0x18050102
+PASS kantrol applies T5.8 slots and reports owner and correct persistence 6 0x18050101
+PASS kantrol applies T5.8 slots and reports owner and correct persistence 6 0x18050102

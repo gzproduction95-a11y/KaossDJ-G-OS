@@ -1,0 +1,3 @@
+PASS MIDI producer 130 ordinary transfers, mode 1 reference False controller pumped
+PASS MIDI producer 130 ordinary transfers, mode 1 reference False controller pumped
+PASS Controller T5.7 vs T5.8, no panel overlay or EEPROM execution, factory DSP base identical, end of base 0x7fffe

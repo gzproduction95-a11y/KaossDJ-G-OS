@@ -1,0 +1,9 @@
+PASS both release orders, both decks, no stale apply, no MIDI overwrite, restored at release 4
+PASS both release orders, both decks, no stale apply, no MIDI overwrite, restored at release 6
+PASS 26001 tempos, rounding, native UART, screen and beat period
+PASS 12 pulse trains through 5 beats; no expiry until release
+PASS manual BPM and native timeout
+PASS no manual timeout flash while waiting for automatic reading
+PASS 4 outs: native timer while held, threshold wrap, exactly three flashes, both release orders, invalid and early holds
+PASS 6 outs: native timer while held, threshold wrap, exactly three flashes, both release orders, invalid and early holds
+PASS T5.1 ordinary preset/Controller parity

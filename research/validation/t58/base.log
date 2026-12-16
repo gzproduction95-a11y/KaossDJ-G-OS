@@ -1,0 +1,63 @@
+PASS inherited ELF carries 4 extension regions and 15 DSP edits
+PASS MIDI producer 130 ordinary transfers, mode 0 reference True
+PASS MIDI producer 130 ordinary transfers, mode 0 reference False
+PASS MIDI producer 130 ordinary transfers, mode 1 reference True controller pumped
+PASS MIDI producer 130 ordinary transfers, mode 1 reference False controller pumped
+verified midi
+PASS missing-stage and Controller event passthrough
+PASS stock FX button and LED buffers, independent toggles, single Mode/A/B, four chords
+PASS analog/USB mask 0 4 independent channel sequence, B gain 1/2, capture bytes 13824
+PASS analog/USB mask 1 4 independent channel sequence, B gain 1/2, capture bytes 13824
+PASS analog/USB mask 2 4 independent channel sequence, B gain 1/2, capture bytes 13824
+PASS analog/USB mask 3 4 independent channel sequence, B gain 1/2, capture bytes 13824
+PASS R10.3 MIDI sync and phase
+PASS Controller profile and packets
+PASS suite mcu
+PASS T5 suite mcu
+verified mcu
+PASS four previews, In wait, OFF ignores, Aut fallback, Tap + A/B mute suppression, 4-tap smoothing 0x20005f40
+PASS USB clock 0x20005f40 Out Looper, no transport, one second of busy endpoint
+PASS taps 100 BPM, scale up/down once, bounds, long hold and external lock. Lowest SP 0x20005f40
+PASS 21 quantized, 99 immediate, each with XY and release. Lowest SP 0x20005f40
+PASS release, Hold, stop, start, SPP, program change, timeout, missing clock
+PASS suite beat
+PASS T5 suite beat
+verified beat
+PASS IRQ trampoline 26 control register writes match IPL routines
+PASS analog/USB mask 3 4 independent channel sequence, B gain 1/2, capture bytes 13824
+PASS interleaved audio and MIDI 576 3 0x20005f40
+PASS rollover 40.0 BPM pulses 16 at 1 ms polling
+PASS rollover 87.35 BPM pulses 35 at 1 ms polling
+PASS rollover 120.0 BPM pulses 48 at 1 ms polling
+PASS rollover 174.0 BPM pulses 70 at 1 ms polling
+PASS rollover 300.0 BPM pulses 120 at 1 ms polling
+PASS suite stress
+PASS T5 suite stress
+verified stress
+PASS USB and SSI and isolation mask 3
+PASS USB and SSI and isolation mask 2
+PASS USB and SSI and isolation mask 1
+PASS USB and SSI and isolation mask 0
+PASS suite six
+PASS T5 suite six
+verified six
+PASS actual linked MCU -> two TX banks -> modeled board -> DSP, each of USB 1/2/3/4 affects pre-master
+PASS both RCA substituted, Tremolo contributes, Master=0 silences post and preserves digital return
+PASS suite chain
+PASS T5 suite chain
+verified chain
+PASS silent A, B only, zero gain, both, A only, FX bypass, master zero and A joining late
+PASS suite replay
+PASS T5 suite replay
+verified replay
+PASS six-channel, both stream orders, USB IN 288 bytes per slot
+PASS playback alone
+PASS dual bank, A mask 3 FX False
+PASS dual bank, A mask 3 FX True
+PASS dual bank, A mask 2 FX False
+PASS dual bank, A mask 2 FX True
+PASS Cue A/B and USB 5/6 coexist in DSP simulation
+PASS suite extra
+PASS T5 suite extra
+verified extra
+PASS candidate verification complete

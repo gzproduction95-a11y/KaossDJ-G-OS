@@ -1,0 +1,5 @@
+PASS loading dry bridge and 64-sample ramp, signed and opposite-polarity stereo; 272 output frames
+PASS release restores native program, reload count 52 52 0
+PASS release restores native program, reload count 52 42 1
+PASS release restores native program, reload count 58 17 1
+PASS release restores native program, reload count 1 69 1

@@ -1,0 +1,7 @@
+PASS KGZ1 latest valid mapping -> KGZ2 lazy save and broken save fallback, including wrap
+PASS cold boot, all slots, no duplicate, physical Play + jog, reset 4 0x20005fa0 0x20005f40
+PASS cold boot, all slots, no duplicate, physical Play + jog, reset 6 0x20005fa0 0x20005f40
+PASS B1/unknown disabled, prior owner, nonblank, geometry, retry errors
+PASS readback failure, timeout, sequence wrap, update during save
+PASS invalid tag / CRC rollback in each word
+PASS simulated word interruption before, after, torn 18

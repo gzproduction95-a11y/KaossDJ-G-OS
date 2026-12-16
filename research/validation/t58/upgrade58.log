@@ -1,0 +1,19 @@
+changed sectors ['0x7f000', '0x81000', '0x8b000'] diff 2035
+VSB delta 20 ['0x500e', '0x500f', '0xd344', '0xd345', '0xd346', '0xd347', '0xde18', '0xde19', '0xde1a', '0xde1b', '0xde28', '0xde29', '0xde2a', '0xde2b', '0xe0e0', '0xe0e1', '0xe0e2', '0xe0e3', '0xe2b0', '0xe2b1']
+PASS factory DSP base and Controller code unchanged, changes confined to add-on
+PASS T5.8 pair checks
+PASS IPL e201b221e21bbdbfc710c4175020133aab53118ff5bdaad00463b10693bb6176 176 packets, every erase interruption ['0x5000', '0xd000', '0xdc00', '0xe000']
+PASS published DualDeck-T5.7-kantrol-2.3  -> candidate, full equality and repeat zero changes
+PASS return from candidate to exact T4
+PASS IPL e201b221e21bbdbfc710c4175020133aab53118ff5bdaad00463b10693bb6176 176 packets, every erase interruption ['0x5000', '0xd000', '0xdc00', '0xe000', '0xec00']
+PASS published DualDeck-T5.6-Control-2.2  -> candidate, full equality and repeat zero changes
+PASS return from candidate to exact T4
+PASS IPL e201b221e21bbdbfc710c4175020133aab53118ff5bdaad00463b10693bb6176 176 packets, every erase interruption ['0x5000', '0xd000', '0xdc00', '0xe000', '0xec00']
+PASS published DualDeck-T5.5-Control-2.1  -> candidate, full equality and repeat zero changes
+PASS return from candidate to exact T4
+PASS IPL e201b221e21bbdbfc710c4175020133aab53118ff5bdaad00463b10693bb6176 176 packets, every erase interruption ['0x5000', '0xd000', '0xdc00', '0xe000', '0xec00']
+PASS published DualDeck-T5.4  -> candidate, full equality and repeat zero changes
+PASS return from candidate to exact T4
+PASS IPL e201b221e21bbdbfc710c4175020133aab53118ff5bdaad00463b10693bb6176 176 packets, every erase interruption ['0x5000', '0x6c00', '0xd000', '0xdc00', '0xe000', '0xec00', '0xf000']
+PASS published DualDeck-T5.3  -> candidate, full equality and repeat zero changes
+PASS return from candidate to exact T4

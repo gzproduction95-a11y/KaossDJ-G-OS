@@ -1,27 +1,27 @@
 # KaossDJ-G OS
 
-**KaossDJ-G 2.0** · 适用于 KORG KAOSS DJ 的第三方固件项目 / Unofficial firmware project for the KORG KAOSS DJ
+**KaossDJ-G 2.0.1** · 适用于 KORG KAOSS DJ 的第三方固件项目 / Unofficial firmware project for the KORG KAOSS DJ
 
 ## 中文
 
-2.0 接续 KaossDJ-G 1.1（R8），以 T5.7 固件和 kantrol 2.3 为基础。独立模式支持 A/B 各自切换 RCA 与 USB、双 Deck USB 播放、旋钮前的 Master 回录、六出档独立耳机、16 个效果槽、分路自动测速和 USB MIDI Clock。Controller 保持原有操作。
+2.0.1 接续 KaossDJ-G 1.1（R8），以 T5.8 固件和 kantrol 2.4 为基础。独立模式支持 A/B 各自切换 RCA 与 USB、双 Deck USB 播放、旋钮前的 Master 回录、六出档独立耳机、16 个效果槽、分路自动测速和 USB MIDI Clock。Controller 保持原有操作。
 
-- [中英文使用说明 PDF](docs/KaossDJ-G-2.0-User-Guide.pdf) · [安装步骤](docs/Installation.md)
+- [中英文使用说明 PDF](docs/KaossDJ-G-2.0.1-User-Guide.pdf) · [安装步骤](docs/Installation.md)
 - [原厂文件与依赖获取方式](docs/External-Inputs.md) · [开发与模拟](docs/Development.md)
 - [研究索引](research/README.md) · [版本记录](CHANGELOG.md) · [第三方署名](THIRD_PARTY_NOTICES.md)
 
-2.0 的这对镜像通过了离线验证。T5.7 的真机验收仍待完成。公开源码、文档和验证记录在本仓库。含 KORG 原厂代码的完整镜像和配套刷机包按[文件获取指南](docs/External-Inputs.md)使用。
+2.0.1 的这对镜像通过了离线验证。T5.8 的真机验收仍待完成。公开源码、文档和验证记录在本仓库。含 KORG 原厂代码的完整镜像和配套刷机包按[文件获取指南](docs/External-Inputs.md)使用。
 
 原创部分采用 [PolyForm Noncommercial 1.0.0](LICENSE)，仅授权许可范围内的非商业用途。上游组件各自沿用其许可证。
 
 ## English
 
-KaossDJ-G 2.0 follows KaossDJ-G 1.1 (R8) and uses the T5.7 firmware with kantrol 2.3. Standalone adds independent RCA/USB input selection for A and B, dual-deck USB playback, pre-Master-knob USB recording, dedicated headphones on outputs 5/6, 16 FX slots, per-deck tempo detection and USB MIDI Clock. Controller operation is preserved.
+KaossDJ-G 2.0.1 follows KaossDJ-G 1.1 (R8) and uses the T5.8 firmware with kantrol 2.4. Standalone adds independent RCA/USB input selection for A and B, dual-deck USB playback, pre-Master-knob USB recording, dedicated headphones on outputs 5/6, 16 FX slots, per-deck tempo detection and USB MIDI Clock. Controller operation is preserved.
 
-- [Bilingual User Guide PDF](docs/KaossDJ-G-2.0-User-Guide.pdf) · [Installation](docs/Installation.md)
+- [Bilingual User Guide PDF](docs/KaossDJ-G-2.0.1-User-Guide.pdf) · [Installation](docs/Installation.md)
 - [Where to get firmware inputs and dependencies](docs/External-Inputs.md) · [Development and simulation](docs/Development.md)
 - [Research index](research/README.md) · [Changelog](CHANGELOG.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-The 2.0 pair passed offline validation. T5.7 hardware acceptance is pending. The code, documents and validation records are here. See the [external inputs guide](docs/External-Inputs.md) for the complete images and installation package containing KORG object code.
+The 2.0.1 pair passed offline validation. T5.8 hardware acceptance is pending. The code, documents and validation records are here. See the [external inputs guide](docs/External-Inputs.md) for the complete images and installation package containing KORG object code.
 
 Original work is licensed under [PolyForm Noncommercial 1.0.0](LICENSE) for permitted noncommercial purposes. Upstream components retain their own terms.
